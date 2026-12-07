@@ -63,6 +63,20 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .count{color:var(--soft);font-size:14px;margin:0 0 14px}
 .sample{font-size:13px;color:var(--soft);margin:0 0 6px}
 </style>
+<style>
+.cats{padding-top:26px}
+.cats h2{font-size:22px;margin:0 0 12px}
+.tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.tile{flex:0 0 clamp(150px,22vw,210px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;text-align:left;border-radius:16px;overflow:hidden;position:relative;outline-offset:3px}
+.tile img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .25s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#141414;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+</style>
+<section class="wrap cats" aria-label="Shop by category">
+  <h2>Shop by category</h2>
+  <div class="tiles" id="tiles"></div>
+</section>
 <nav class="wrap" aria-label="Categories">
   <div class="chips" id="chips"></div>
 </nav>
@@ -71,8 +85,9 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;padding-bottom:48px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(0,0,0,.35)}
-.pic{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pic img.cover{object-fit:cover;background:none}
 .pic svg{width:44%;height:auto}
 .badge{position:absolute;top:12px;left:12px;background:var(--acc);color:var(--accink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
 .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -214,6 +229,9 @@ const ICONS = {
   _:'<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'
 };
 const TINTS = ["#ffe9a8","#ffd3c9","#cfe8ff","#d6f2d9","#eadcff","#ffe1f0"];
+const slug = c => String(c||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const COVERS = new Set(["skincare","makeup","hair","nails","fashion","home","wellness","self-care","gift-ideas"]);
+const coverFor = c => COVERS.has(slug(c)) ? "covers/"+slug(c)+".jpg" : "";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
 
@@ -231,14 +249,21 @@ let state = {cat: "All", q: "", sort: "featured"};
 try { const s = JSON.parse(localStorage.getItem("shopState") || "{}"); if (s.sort) state.sort = s.sort; } catch (e) {}
 $("sort").value = state.sort;
 
+function renderTiles() {
+  $("tiles").innerHTML = cats.filter(c => c !== "All" && coverFor(c)).map(c =>
+    `<button class="tile" type="button" data-c="${esc(c)}" aria-pressed="${c === state.cat}"><img src="${esc(coverFor(c))}" alt="" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+}
 function renderChips() {
+  renderTiles();
   $("chips").innerHTML = cats.map(c =>
     `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === state.cat}">${esc(c)}</button>`).join("");
 }
 
 function card(p) {
+  const cv = coverFor(p.category);
   const pic = p.img && /^data:image\//.test(p.img)
     ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
+    : cv ? `<img class="cover" src="${esc(cv)}" alt="" loading="lazy">`
     : `<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[p.category] || ICONS._}</svg>`;
   return `<article class="card">
     <div class="pic" style="background:${tintFor(p.category)}">${pic}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
@@ -264,6 +289,7 @@ function render() {
   renderChips();
 }
 
+$("tiles").addEventListener("click", e => { const b = e.target.closest(".tile"); if (!b) return; state.cat = state.cat === b.dataset.c ? "All" : b.dataset.c; render(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); });
 $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; render(); });
 $("q").addEventListener("input", e => { state.q = e.target.value; render(); });
 $("sort").addEventListener("change", e => { state.sort = e.target.value; try { localStorage.setItem("shopState", JSON.stringify({sort: state.sort})); } catch (err) {} render(); });
