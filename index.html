@@ -96,13 +96,15 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .card p{margin:0;font-size:15px;color:var(--soft);flex:1}
 .buy{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:700}
 .buy:hover{filter:brightness(1.07)}
+.morebtn{height:48px;padding:0 26px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
 .empty{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--soft)}
 .empty button{margin-top:12px;height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600}
 </style>
 <main class="wrap">
   <p class="sample" id="sampleNote" hidden>Sample items shown — replace them with your own affiliate links.</p>
   <p class="count" id="count" aria-live="polite"></p>
-  <section class="grid" id="grid" aria-label="Products"></section>
+  <section class="grid" id="grid" aria-label="Products"><p class="empty">Loading products…</p></section>
+  <div style="text-align:center;padding:0 0 48px"><button type="button" id="more" class="morebtn" hidden>Show more</button></div>
 </main>
 
 <style>
@@ -127,98 +129,7 @@ const STORE = {
 };
 /* Each item: title, category, blurb, url (your Amazon affiliate link), optional badge, optional img (data: URI), featured true/false.
    Items lower in the list count as newer. */
-const PRODUCTS = [
-  {"title": "Laneige Lip Sleeping Mask", "category": "Skincare", "blurb": "Overnight lip mask that leaves lips soft by morning; a cult favorite.", "url": "https://www.amazon.com/s?k=Laneige+Lip+Sleeping+Mask&tag=alldeals0a7-20", "badge": "Fan favorite", "featured": true},
-  {"title": "CeraVe Moisturizing Cream", "category": "Skincare", "blurb": "Rich, fragrance-free cream with ceramides for dry skin on face and body.", "url": "https://www.amazon.com/s?k=CeraVe+Moisturizing+Cream&tag=alldeals0a7-20"},
-  {"title": "COSRX Snail Mucin Essence", "category": "Skincare", "blurb": "Lightweight hydrating essence that's a staple in K-beauty routines.", "url": "https://www.amazon.com/s?k=COSRX+Advanced+Snail+96+Mucin+Power+Essence&tag=alldeals0a7-20"},
-  {"title": "Hero Mighty Patch", "category": "Skincare", "blurb": "Hydrocolloid pimple patches you stick on overnight.", "url": "https://www.amazon.com/s?k=Hero+Cosmetics+Mighty+Patch+Original&tag=alldeals0a7-20"},
-  {"title": "La Roche-Posay Anthelios Sunscreen", "category": "Skincare", "blurb": "Broad-spectrum SPF that layers well under makeup.", "url": "https://www.amazon.com/s?k=La+Roche-Posay+Anthelios+Melt-in+Milk+Sunscreen+SPF+60&tag=alldeals0a7-20"},
-  {"title": "The Ordinary Niacinamide Serum", "category": "Skincare", "blurb": "Budget-friendly serum aimed at shine and the look of pores.", "url": "https://www.amazon.com/s?k=The+Ordinary+Niacinamide+10%25+%2B+Zinc+1%25&tag=alldeals0a7-20"},
-  {"title": "Bioderma Sensibio Micellar Water", "category": "Skincare", "blurb": "Gentle no-rinse makeup remover and cleanser.", "url": "https://www.amazon.com/s?k=Bioderma+Sensibio+H2O+Micellar+Water&tag=alldeals0a7-20"},
-  {"title": "Neutrogena Hydro Boost Water Gel", "category": "Skincare", "blurb": "Light gel moisturizer with hyaluronic acid.", "url": "https://www.amazon.com/s?k=Neutrogena+Hydro+Boost+Water+Gel&tag=alldeals0a7-20"},
-  {"title": "Maybelline Sky High Mascara", "category": "Makeup", "blurb": "Lengthening mascara with a flexible brush for long, separated lashes.", "url": "https://www.amazon.com/s?k=Maybelline+Lash+Sensational+Sky+High+Mascara&tag=alldeals0a7-20", "badge": "Best seller"},
-  {"title": "e.l.f. Power Grip Primer", "category": "Makeup", "blurb": "Gel primer that helps makeup stay put all day.", "url": "https://www.amazon.com/s?k=e.l.f.+Power+Grip+Primer&tag=alldeals0a7-20"},
-  {"title": "e.l.f. Halo Glow Liquid Filter", "category": "Makeup", "blurb": "Soft-focus glow you can wear alone or mix into foundation.", "url": "https://www.amazon.com/s?k=e.l.f.+Halo+Glow+Liquid+Filter&tag=alldeals0a7-20"},
-  {"title": "NYX Butter Gloss", "category": "Makeup", "blurb": "Non-sticky lip gloss in lots of shades.", "url": "https://www.amazon.com/s?k=NYX+Butter+Gloss&tag=alldeals0a7-20"},
-  {"title": "Real Techniques Miracle Sponge", "category": "Makeup", "blurb": "Makeup blending sponge for a smooth, even finish.", "url": "https://www.amazon.com/s?k=Real+Techniques+Miracle+Complexion+Sponge&tag=alldeals0a7-20"},
-  {"title": "Lighted Makeup Vanity Mirror", "category": "Makeup", "blurb": "Mirror with built-in lights for doing makeup anywhere.", "url": "https://www.amazon.com/s?k=lighted+makeup+vanity+mirror&tag=alldeals0a7-20"},
-  {"title": "Revlon One-Step Volumizer", "category": "Hair", "blurb": "Hair dryer and round brush in one for a quick blowout.", "url": "https://www.amazon.com/s?k=Revlon+One-Step+Volumizer+Hair+Dryer+Brush&tag=alldeals0a7-20", "badge": "Trending"},
-  {"title": "Kitsch Satin Pillowcase", "category": "Hair", "blurb": "Satin pillowcase that's gentler on hair and skin than cotton.", "url": "https://www.amazon.com/s?k=Kitsch+Satin+Pillowcase&tag=alldeals0a7-20"},
-  {"title": "Heatless Curling Rod Headband", "category": "Hair", "blurb": "Overnight curls with no heat tools.", "url": "https://www.amazon.com/s?k=heatless+curling+rod+headband&tag=alldeals0a7-20"},
-  {"title": "Olaplex No. 3 Hair Perfector", "category": "Hair", "blurb": "At-home bond treatment for dry or color-treated hair.", "url": "https://www.amazon.com/s?k=Olaplex+No.+3+Hair+Perfector&tag=alldeals0a7-20"},
-  {"title": "Wet Brush Original Detangler", "category": "Hair", "blurb": "Detangling brush that glides through wet or dry hair.", "url": "https://www.amazon.com/s?k=Wet+Brush+Original+Detangler&tag=alldeals0a7-20"},
-  {"title": "Large Claw Clips Set", "category": "Hair", "blurb": "Sturdy claw clips for thick hair in neutral colors.", "url": "https://www.amazon.com/s?k=large+claw+clips+for+thick+hair&tag=alldeals0a7-20"},
-  {"title": "Silk Scrunchies Pack", "category": "Hair", "blurb": "Soft scrunchies that are less likely to crease hair.", "url": "https://www.amazon.com/s?k=silk+scrunchies+pack&tag=alldeals0a7-20"},
-  {"title": "UGG Tasman Slipper", "category": "Fashion", "blurb": "Cozy suede slipper you can wear indoors and out.", "url": "https://www.amazon.com/s?k=UGG+Tasman+slipper+women&tag=alldeals0a7-20"},
-  {"title": "Gold Hoop Earrings Set", "category": "Fashion", "blurb": "Everyday hoops in a few sizes to mix and match.", "url": "https://www.amazon.com/s?k=gold+hoop+earrings+set+for+women&tag=alldeals0a7-20"},
-  {"title": "Small Crossbody Bag", "category": "Fashion", "blurb": "Hands-free bag for phone, keys and cards.", "url": "https://www.amazon.com/s?k=small+crossbody+bag+for+women&tag=alldeals0a7-20"},
-  {"title": "Satin Pajama Set", "category": "Fashion", "blurb": "Silky button-up pajama set for lounging.", "url": "https://www.amazon.com/s?k=satin+pajama+set+women&tag=alldeals0a7-20"},
-  {"title": "Fleece-Lined Leggings", "category": "Fashion", "blurb": "Warm leggings for cold-weather days.", "url": "https://www.amazon.com/s?k=fleece+lined+leggings+women&tag=alldeals0a7-20"},
-  {"title": "Oversized Hoodie", "category": "Fashion", "blurb": "Relaxed-fit hoodie for comfy everyday wear.", "url": "https://www.amazon.com/s?k=oversized+hoodie+women&tag=alldeals0a7-20"},
-  {"title": "Stanley Quencher Tumbler", "category": "Home", "blurb": "40 oz insulated tumbler with handle and straw that fits cup holders.", "url": "https://www.amazon.com/s?k=Stanley+Quencher+H2.0+40+oz+tumbler&tag=alldeals0a7-20", "badge": "Trending", "featured": true},
-  {"title": "Owala FreeSip Water Bottle", "category": "Home", "blurb": "Insulated bottle that lets you sip through a straw or swig from the top.", "url": "https://www.amazon.com/s?k=Owala+FreeSip+water+bottle&tag=alldeals0a7-20"},
-  {"title": "Sherpa Fleece Throw Blanket", "category": "Home", "blurb": "Plush reversible throw for the couch.", "url": "https://www.amazon.com/s?k=Bedsure+sherpa+fleece+throw+blanket&tag=alldeals0a7-20"},
-  {"title": "Yankee Candle Large Jar", "category": "Home", "blurb": "Long-burning scented candle in lots of fragrances.", "url": "https://www.amazon.com/s?k=Yankee+Candle+large+jar+candle&tag=alldeals0a7-20"},
-  {"title": "Bissell Little Green Cleaner", "category": "Home", "blurb": "Portable spot cleaner for carpet, upholstery and car seats.", "url": "https://www.amazon.com/s?k=Bissell+Little+Green+portable+carpet+cleaner&tag=alldeals0a7-20"},
-  {"title": "Essential Oil Diffuser", "category": "Home", "blurb": "Ultrasonic diffuser with soft light for a calm room.", "url": "https://www.amazon.com/s?k=essential+oil+diffuser&tag=alldeals0a7-20"},
-  {"title": "Bala Bangles Wrist & Ankle Weights", "category": "Wellness", "blurb": "Stylish wearable weights for walks, Pilates or barre.", "url": "https://www.amazon.com/s?k=Bala+Bangles&tag=alldeals0a7-20"},
-  {"title": "Gaiam Yoga Mat", "category": "Wellness", "blurb": "Grippy, printed mat for yoga and stretching.", "url": "https://www.amazon.com/s?k=Gaiam+yoga+mat&tag=alldeals0a7-20"},
-  {"title": "Vital Proteins Collagen Peptides", "category": "Wellness", "blurb": "Unflavored collagen powder that mixes into coffee or smoothies.", "url": "https://www.amazon.com/s?k=Vital+Proteins+Collagen+Peptides&tag=alldeals0a7-20"},
-  {"title": "Fitbit Inspire 3", "category": "Wellness", "blurb": "Slim fitness tracker for steps, sleep and heart rate.", "url": "https://www.amazon.com/s?k=Fitbit+Inspire+3&tag=alldeals0a7-20"},
-  {"title": "Electric Heating Pad", "category": "Wellness", "blurb": "Soft heating pad with auto shut-off for cramps and sore muscles.", "url": "https://www.amazon.com/s?k=electric+heating+pad+auto+shut+off&tag=alldeals0a7-20"},
-  {"title": "Dr Teal's Epsom Salt Soak", "category": "Self-care", "blurb": "Lavender Epsom salt bath soak for a relaxing night in.", "url": "https://www.amazon.com/s?k=Dr+Teal%27s+Epsom+Salt+Soak+Lavender&tag=alldeals0a7-20"},
-  {"title": "Jade Roller & Gua Sha Set", "category": "Self-care", "blurb": "Facial roller and gua sha stone for a cooling massage.", "url": "https://www.amazon.com/s?k=jade+roller+and+gua+sha+set&tag=alldeals0a7-20"},
-  {"title": "Burt's Bees Gift Set", "category": "Self-care", "blurb": "Lip balm and skincare minis, an easy gift.", "url": "https://www.amazon.com/s?k=Burt%27s+Bees+gift+set&tag=alldeals0a7-20"},
-  {"title": "Spa Headband & Wristband Set", "category": "Self-care", "blurb": "Soft headband and wristbands to keep water off while washing your face.", "url": "https://www.amazon.com/s?k=spa+headband+and+wristband+set&tag=alldeals0a7-20"},
-  {"title": "Aquaphor Healing Ointment", "category": "Skincare", "blurb": "Multi-use balm for dry lips, hands, cuticles and rough patches.", "url": "https://www.amazon.com/s?k=Aquaphor+Healing+Ointment&tag=alldeals0a7-20"},
-  {"title": "Paula's Choice 2% BHA Exfoliant", "category": "Skincare", "blurb": "Leave-on liquid exfoliant popular for smoother-looking skin.", "url": "https://www.amazon.com/s?k=Paula%27s+Choice+Skin+Perfecting+2%25+BHA+Liquid+Exfoliant&tag=alldeals0a7-20"},
-  {"title": "Cetaphil Gentle Skin Cleanser", "category": "Skincare", "blurb": "Mild, simple cleanser that suits sensitive skin.", "url": "https://www.amazon.com/s?k=Cetaphil+Gentle+Skin+Cleanser&tag=alldeals0a7-20"},
-  {"title": "EltaMD UV Clear Sunscreen", "category": "Skincare", "blurb": "Lightweight daily SPF that's a dermatologist-office favorite.", "url": "https://www.amazon.com/s?k=EltaMD+UV+Clear+SPF+46&tag=alldeals0a7-20"},
-  {"title": "Mario Badescu Facial Spray", "category": "Skincare", "blurb": "Refreshing face mist with aloe, herbs and rosewater.", "url": "https://www.amazon.com/s?k=Mario+Badescu+Facial+Spray+Aloe+Herbs+Rosewater&tag=alldeals0a7-20"},
-  {"title": "L'Oréal Lash Paradise Mascara", "category": "Makeup", "blurb": "Volumizing mascara with a soft, full brush.", "url": "https://www.amazon.com/s?k=L%27Oreal+Paris+Voluminous+Lash+Paradise+Mascara&tag=alldeals0a7-20"},
-  {"title": "Maybelline Instant Age Rewind Concealer", "category": "Makeup", "blurb": "Sponge-tip concealer for under-eyes and spot coverage.", "url": "https://www.amazon.com/s?k=Maybelline+Instant+Age+Rewind+Eraser+Concealer&tag=alldeals0a7-20"},
-  {"title": "e.l.f. Camo Concealer", "category": "Makeup", "blurb": "Full-coverage concealer with a matte finish.", "url": "https://www.amazon.com/s?k=e.l.f.+Hydrating+Camo+Concealer&tag=alldeals0a7-20"},
-  {"title": "Physicians Formula Butter Bronzer", "category": "Makeup", "blurb": "Warm bronzer with a soft, blendable texture.", "url": "https://www.amazon.com/s?k=Physicians+Formula+Murumuru+Butter+Bronzer&tag=alldeals0a7-20"},
-  {"title": "Milani Baked Blush", "category": "Makeup", "blurb": "Glowy powder blush in a classic compact.", "url": "https://www.amazon.com/s?k=Milani+Baked+Blush&tag=alldeals0a7-20"},
-  {"title": "NYX Epic Ink Liner", "category": "Makeup", "blurb": "Felt-tip liquid liner for sharp wings.", "url": "https://www.amazon.com/s?k=NYX+Epic+Ink+Liner&tag=alldeals0a7-20"},
-  {"title": "Mielle Rosemary Mint Hair Oil", "category": "Hair", "blurb": "Scalp and hair oil with rosemary and mint; a social-media favorite.", "url": "https://www.amazon.com/s?k=Mielle+Rosemary+Mint+Scalp+%26+Hair+Strengthening+Oil&tag=alldeals0a7-20", "badge": "Trending"},
-  {"title": "Moroccanoil Treatment", "category": "Hair", "blurb": "Argan-oil hair treatment for shine and smoothing.", "url": "https://www.amazon.com/s?k=Moroccanoil+Treatment+Original&tag=alldeals0a7-20"},
-  {"title": "Conair InfinitiPro Hair Dryer", "category": "Hair", "blurb": "Powerful salon-style dryer with diffuser and concentrator.", "url": "https://www.amazon.com/s?k=Conair+InfinitiPro+hair+dryer&tag=alldeals0a7-20"},
-  {"title": "Not Your Mother's Dry Shampoo", "category": "Hair", "blurb": "Refreshes second-day hair between washes.", "url": "https://www.amazon.com/s?k=Not+Your+Mother%27s+Clean+Freak+Dry+Shampoo&tag=alldeals0a7-20"},
-  {"title": "Tangle Teezer Detangling Brush", "category": "Hair", "blurb": "Compact detangler that's gentle on knots.", "url": "https://www.amazon.com/s?k=Tangle+Teezer+Original+detangling+brush&tag=alldeals0a7-20"},
-  {"title": "Gel Nail Polish Kit with UV Lamp", "category": "Nails", "blurb": "At-home gel manicure starter kit.", "url": "https://www.amazon.com/s?k=gel+nail+polish+kit+with+UV+lamp&tag=alldeals0a7-20"},
-  {"title": "Press-On Nails Set", "category": "Nails", "blurb": "Salon-look nails in minutes, reusable with care.", "url": "https://www.amazon.com/s?k=press+on+nails+short+almond&tag=alldeals0a7-20"},
-  {"title": "Cuticle Oil Pen", "category": "Nails", "blurb": "Twist-up cuticle oil to keep nails looking neat.", "url": "https://www.amazon.com/s?k=cuticle+oil+pen&tag=alldeals0a7-20"},
-  {"title": "Amazon Essentials Puffer Jacket", "category": "Fashion", "blurb": "Lightweight, packable puffer for chilly days.", "url": "https://www.amazon.com/s?k=Amazon+Essentials+women%27s+lightweight+puffer+jacket&tag=alldeals0a7-20"},
-  {"title": "Levi's Women's 501 Jeans", "category": "Fashion", "blurb": "Classic straight-leg jeans that go with everything.", "url": "https://www.amazon.com/s?k=Levi%27s+women%27s+501+original+jeans&tag=alldeals0a7-20"},
-  {"title": "Sherpa Fleece Jacket", "category": "Fashion", "blurb": "Fuzzy zip-up jacket for layering.", "url": "https://www.amazon.com/s?k=women%27s+sherpa+fleece+jacket&tag=alldeals0a7-20"},
-  {"title": "Silk Sleep Mask", "category": "Fashion", "blurb": "Soft eye mask for better sleep and travel.", "url": "https://www.amazon.com/s?k=silk+sleep+mask&tag=alldeals0a7-20"},
-  {"title": "Canvas Tote Bag", "category": "Fashion", "blurb": "Roomy everyday tote for work, gym or errands.", "url": "https://www.amazon.com/s?k=women%27s+canvas+tote+bag+with+zipper&tag=alldeals0a7-20"},
-  {"title": "Dash Mini Waffle Maker", "category": "Home", "blurb": "Small, quick waffle maker that's a fun kitchen gift.", "url": "https://www.amazon.com/s?k=Dash+Mini+Waffle+Maker&tag=alldeals0a7-20"},
-  {"title": "Keurig K-Mini Coffee Maker", "category": "Home", "blurb": "Slim single-serve coffee maker for small spaces.", "url": "https://www.amazon.com/s?k=Keurig+K-Mini+coffee+maker&tag=alldeals0a7-20"},
-  {"title": "Electric Milk Frother", "category": "Home", "blurb": "Handheld frother for lattes and matcha at home.", "url": "https://www.amazon.com/s?k=handheld+electric+milk+frother&tag=alldeals0a7-20"},
-  {"title": "Fairy String Lights", "category": "Home", "blurb": "Warm twinkle lights for a cozy bedroom.", "url": "https://www.amazon.com/s?k=fairy+string+lights+bedroom&tag=alldeals0a7-20"},
-  {"title": "Velvet Throw Pillow Covers", "category": "Home", "blurb": "Soft covers to refresh the couch in seconds.", "url": "https://www.amazon.com/s?k=velvet+throw+pillow+covers+set&tag=alldeals0a7-20"},
-  {"title": "Weighted Blanket", "category": "Wellness", "blurb": "Evenly weighted blanket many people find calming at night.", "url": "https://www.amazon.com/s?k=weighted+blanket&tag=alldeals0a7-20"},
-  {"title": "Hatch Restore Sunrise Alarm", "category": "Wellness", "blurb": "Sunrise alarm and sound machine for a gentler wake-up.", "url": "https://www.amazon.com/s?k=Hatch+Restore+3+sunrise+alarm&tag=alldeals0a7-20"},
-  {"title": "Booty Resistance Bands", "category": "Wellness", "blurb": "Fabric loop bands for glute and leg workouts at home.", "url": "https://www.amazon.com/s?k=fabric+booty+resistance+bands+set&tag=alldeals0a7-20"},
-  {"title": "Theragun Mini", "category": "Wellness", "blurb": "Compact massage gun for sore muscles.", "url": "https://www.amazon.com/s?k=Theragun+Mini+massage+gun&tag=alldeals0a7-20"},
-  {"title": "Initial Pendant Necklace", "category": "Gift ideas", "blurb": "Dainty initial necklace, an easy personal gift.", "url": "https://www.amazon.com/s?k=dainty+initial+necklace+gold&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Cozy Socks Gift Set", "category": "Gift ideas", "blurb": "Fuzzy socks bundle for stocking stuffers.", "url": "https://www.amazon.com/s?k=fuzzy+cozy+socks+women+gift+set&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Bath Bomb Gift Set", "category": "Gift ideas", "blurb": "Colorful bath bombs boxed and ready to give.", "url": "https://www.amazon.com/s?k=bath+bombs+gift+set&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Candle Gift Set", "category": "Gift ideas", "blurb": "Scented candle trio in giftable packaging.", "url": "https://www.amazon.com/s?k=scented+candle+gift+set&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Travel Makeup Bag Organizer", "category": "Gift ideas", "blurb": "Open-flat makeup bag that keeps everything visible.", "url": "https://www.amazon.com/s?k=travel+makeup+bag+organizer&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Satin Robe", "category": "Gift ideas", "blurb": "Silky lightweight robe for getting ready.", "url": "https://www.amazon.com/s?k=women%27s+satin+robe&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Mini Perfume Sampler Set", "category": "Gift ideas", "blurb": "Try-before-you-commit set of fragrance minis.", "url": "https://www.amazon.com/s?k=perfume+sampler+set+women&tag=alldeals0a7-20", "badge": "Gift idea"},
-  {"title": "Today's Deals on Amazon", "category": "Deals", "blurb": "Amazon's main deals page with limited-time and Lightning Deals across every category; it changes all day.", "url": "https://www.amazon.com/deals?tag=alldeals0a7-20", "badge": "Hot deals"},
-  {"title": "Beauty & Skincare Deals", "category": "Deals", "blurb": "Current markdowns on skincare, makeup and fragrance.", "url": "https://www.amazon.com/s?k=beauty+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Hair Tool Deals", "category": "Deals", "blurb": "Sales on hair dryers, styling brushes, curlers and straighteners.", "url": "https://www.amazon.com/s?k=hair+styling+tools+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Holiday Gift Deals for Her", "category": "Deals", "blurb": "Discounted gift sets and stocking stuffers for the season.", "url": "https://www.amazon.com/s?k=gift+sets+for+women+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Home & Cozy Deals", "category": "Deals", "blurb": "Markdowns on blankets, candles, decor and kitchen gadgets.", "url": "https://www.amazon.com/s?k=home+decor+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Women's Fashion Deals", "category": "Deals", "blurb": "Sales on sweaters, jackets, leggings and accessories.", "url": "https://www.amazon.com/s?k=women%27s+fashion+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Fitness & Wellness Deals", "category": "Deals", "blurb": "Discounts on activewear, yoga gear and recovery tools.", "url": "https://www.amazon.com/s?k=women%27s+fitness+deals&tag=alldeals0a7-20", "badge": "Sale"},
-  {"title": "Amazon Outlet", "category": "Deals", "blurb": "Overstock and clearance items at reduced prices.", "url": "https://www.amazon.com/outlet?tag=alldeals0a7-20", "badge": "Sale"}
-];
+let PRODUCTS = []; /* loaded from products.json */
 /* ================================== */
 
 const ICONS = {
@@ -249,11 +160,17 @@ $("headline").textContent = STORE.headline; $("tagline").textContent = STORE.tag
 $("yr").textContent = new Date().getFullYear();
 if (!STORE.showSampleNote) $("sampleNote").hidden = true;
 
-const items = PRODUCTS.map((p, i) => ({...p, i}));
-const cats = ["All", ...[...new Set(items.map(p => p.category).filter(Boolean))].sort((a,b)=>(b==="Deals")-(a==="Deals"))];
+let items = [];
+let cats = ["All"];
+function setProducts(list) {
+  PRODUCTS = Array.isArray(list) ? list : [];
+  items = PRODUCTS.map((p, i) => ({...p, i}));
+  cats = ["All", ...[...new Set(items.map(p => p.category).filter(Boolean))].sort((a,b)=>(b==="Deals")-(a==="Deals"))];
+}
 const tintFor = c => TINTS[Math.max(0, cats.indexOf(c) - 1) % TINTS.length];
 
 let state = {cat: "All", q: "", sort: "featured"};
+const PAGE = 48; let shown = PAGE;
 try { const s = JSON.parse(localStorage.getItem("shopState") || "{}"); if (s.sort) state.sort = s.sort; } catch (e) {}
 $("sort").value = state.sort;
 
@@ -292,19 +209,23 @@ function render() {
   else if (state.sort === "new") list.sort((a, b) => b.i - a.i);
   else list.sort((a, b) => (!!b.featured - !!a.featured) || a.i - b.i);
   $("count").textContent = `${list.length} ${list.length === 1 ? "item" : "items"}${state.cat !== "All" ? " in " + state.cat : ""}`;
+  const total = list.length; list = list.slice(0, shown);
+  $("more").hidden = shown >= total;
+  $("more").textContent = `Show more (${total - list.length} left)`;
   $("grid").innerHTML = list.length ? list.map(card).join("")
     : `<div class="empty"><p>No products match “${esc(state.q)}”.</p><button type="button" id="clear">Show all products</button></div>`;
   renderChips();
 }
 
-$("tiles").addEventListener("click", e => { const b = e.target.closest(".tile"); if (!b) return; state.cat = state.cat === b.dataset.c ? "All" : b.dataset.c; render(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); });
-$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; render(); });
-$("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("tiles").addEventListener("click", e => { const b = e.target.closest(".tile"); if (!b) return; state.cat = state.cat === b.dataset.c ? "All" : b.dataset.c; shown = PAGE; render(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); });
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; shown = PAGE; render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; shown = PAGE; render(); });
 $("sort").addEventListener("change", e => { state.sort = e.target.value; try { localStorage.setItem("shopState", JSON.stringify({sort: state.sort})); } catch (err) {} render(); });
 $("searchForm").addEventListener("submit", e => e.preventDefault());
 $("grid").addEventListener("click", e => { if (e.target.id === "clear") { state = {...state, cat: "All", q: ""}; $("q").value = ""; render(); } });
 
-render();
+$("more").addEventListener("click", () => { shown += PAGE; render(); });
+fetch("products.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : []).catch(() => []).then(list => { setProducts(list); render(); });
 }
 </script>
 </body>
