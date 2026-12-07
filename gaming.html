@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaming Gear Picks</title>
+<meta name="description" content="Gaming gear picks: controllers, headsets, setup upgrades and PC gear. As an Amazon Associate I earn from qualifying purchases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, confident, shop-window energy
+   IDEA: a shop shelf of price-tag-style product cards
+   PICTURE: the product grid itself, right under a bold header band
+   COLOUR and TYPE: sunny yellow band, ink black, tomato accent; Archivo 800 + Inter
+   LAYOUT: header band with search, category chips, responsive card grid, disclosure footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f3f1ec);--soft:light-dark(#5d5d5d,#b2afa8);--line:light-dark(#e7e4dd,#2c2c2c);--card:light-dark(#ffffff,#1b1b1b);--sun:#1E1B2E;--sunink:#F1EEFF;--acc:#7C4DFF;--accink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sun);color:var(--sunink);padding-block:clamp(28px,5vw,56px) clamp(22px,3vw,34px)}
+.brand{display:flex;align-items:center;gap:12px;font:800 15px Archivo,sans-serif}
+.mark{width:36px;height:36px;border-radius:10px;background:#7C4DFF;color:#fff;display:grid;place-items:center}
+.top h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:22px 0 10px;max-width:16ch}
+.top p{margin:0;max-width:56ch;font-size:17px}
+.search{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.top .search input,.top .search select{border-color:#7C4DFF;color:#141414;background:#fff}
+.search input{flex:1 1 260px;height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);padding:0 16px}
+.search select{height:52px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);padding:0 12px;flex:0 1 200px}
+.disc{font-size:13px;margin-top:16px;opacity:.85}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span id="storeName">Gaming Gear Picks</span></div>
+    <h1 id="headline">Gaming gear worth it</h1>
+    <p id="tagline">Controllers, headsets and setup upgrades for long GTA 6 sessions and everything else. Tap any item to see it on Amazon.</p>
+    <form class="search" role="search" id="searchForm">
+      <label for="q" class="sr" style="position:absolute;left:-9999px">Search products</label>
+      <input id="q" type="search" placeholder="Search products…" autocomplete="off">
+      <label for="sort" style="position:absolute;left:-9999px">Sort</label>
+      <select id="sort">
+        <option value="featured">Featured first</option>
+        <option value="new">Newest added</option>
+        <option value="az">Name A–Z</option>
+      </select>
+    </form>
+    <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
+  </div>
+</header>
+
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:18px;scrollbar-width:thin}
+.chip{flex:none;height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.count{color:var(--soft);font-size:14px;margin:0 0 14px}
+.sample{font-size:13px;color:var(--soft);margin:0 0 6px}
+</style>
+<style>
+.cats{padding-top:26px}
+.cats h2{font-size:22px;margin:0 0 12px}
+.tiles{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.tile{flex:0 0 clamp(150px,22vw,210px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;text-align:left;border-radius:16px;overflow:hidden;position:relative;outline-offset:3px}
+.tile img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .25s}
+.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#141414;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px}
+.tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+</style>
+<section class="wrap cats" aria-label="Shop by category">
+  <h2>Shop by category</h2>
+  <div class="tiles" id="tiles"></div>
+</section>
+<nav class="wrap" aria-label="Categories">
+  <div class="chips" id="chips"></div>
+</nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;padding-bottom:48px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(0,0,0,.35)}
+.pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pic img.cover{object-fit:cover;background:none}
+.pic svg{width:44%;height:auto}
+.badge{position:absolute;top:12px;left:12px;background:var(--acc);color:var(--accink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:13px;color:var(--soft);font-weight:600}
+.card h3{font-size:18px;line-height:1.2}
+.card p{margin:0;font-size:15px;color:var(--soft);flex:1}
+.buy{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:12px;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:700}
+.buy:hover{filter:brightness(1.07)}
+.morebtn{height:48px;padding:0 26px;border-radius:14px;border:2px solid var(--ink);background:var(--card);font-weight:700;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--soft)}
+.empty button{margin-top:12px;height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--ink);background:none;cursor:pointer;font-weight:600}
+</style>
+<main class="wrap">
+  <p class="sample" id="sampleNote" hidden>Sample items shown — replace them with your own affiliate links.</p>
+  <p class="count" id="count" aria-live="polite"></p>
+  <section class="grid" id="grid" aria-label="Products"><p class="empty">Loading products…</p></section>
+  <div style="text-align:center;padding:0 0 48px"><button type="button" id="more" class="morebtn" hidden>Show more</button></div>
+</main>
+
+<style>
+footer{border-top:1.5px solid var(--line);padding-block:28px 40px;color:var(--soft);font-size:14px}
+footer strong{color:var(--ink)}
+</style>
+<footer>
+  <div class="wrap">
+    <p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Some links on this page are affiliate links, which means I may earn a small commission at no extra cost to you. Prices and availability are shown on Amazon and may change.</p>
+    <p>© <span id="yr"></span> <span id="storeName2">Gaming Gear Picks</span></p>
+  </div>
+</footer>
+
+<script>
+{
+/* ====== EDIT YOUR STORE HERE ====== */
+const STORE = {
+  name: "Gaming Gear Picks",
+  headline: "Gaming gear worth it",
+  tagline: "Controllers, headsets and setup upgrades for long GTA 6 sessions and everything else. Tap any item to see it on Amazon.",
+  showSampleNote: false
+};
+/* Each item: title, category, blurb, url (your Amazon affiliate link), optional badge, optional img (data: URI), featured true/false.
+   Items lower in the list count as newer. */
+let PRODUCTS = []; /* loaded from products.json */
+/* ================================== */
+
+const ICONS = {
+  "Skincare":'<path d="M9 3h6v4H9zM7 7h10v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M10 12h4"/>',
+  "Makeup":'<path d="M10 3h4l1 7H9z"/><rect x="8" y="10" width="8" height="11" rx="1"/>',
+  "Hair":'<path d="M5 21c0-9 3-16 7-16s7 7 7 16"/><path d="M9 21c0-6 1-10 3-12M15 21c0-6-1-10-3-12"/>',
+  "Fashion":'<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4c0 2-2 3-4 3S8 5 8 3z"/>',
+  "Home":'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  "Wellness":'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
+  "Self-care":'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
+  "Home & Kitchen":'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  "Tech & Gadgets":'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  "Gaming":'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/>',
+  "Nails":'<path d="M9 21V11a3 3 0 0 1 6 0v10z"/><path d="M10 4h4v4h-4z"/>',
+  "Gift ideas":'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/>',
+  _:'<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'
+};
+const TINTS = ["#ffe9a8","#ffd3c9","#cfe8ff","#d6f2d9","#eadcff","#ffe1f0"];
+const slug = c => String(c||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const COVERS = new Set(["controllers","headsets","setup","pc-gear","deals","skincare","makeup","hair","nails","fashion","home","wellness","self-care","gift-ideas"]);
+const coverFor = c => COVERS.has(slug(c)) ? "covers/"+slug(c)+".jpg" : "";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
+
+const $ = id => document.getElementById(id);
+$("storeName").textContent = STORE.name; $("storeName2").textContent = STORE.name;
+$("headline").textContent = STORE.headline; $("tagline").textContent = STORE.tagline;
+$("yr").textContent = new Date().getFullYear();
+if (!STORE.showSampleNote) $("sampleNote").hidden = true;
+
+let items = [];
+let cats = ["All"];
+function setProducts(list) {
+  PRODUCTS = Array.isArray(list) ? list : [];
+  items = PRODUCTS.map((p, i) => ({...p, i}));
+  cats = ["All", ...[...new Set(items.map(p => p.category).filter(Boolean))].sort((a,b)=>(b==="Deals")-(a==="Deals"))];
+}
+const tintFor = c => TINTS[Math.max(0, cats.indexOf(c) - 1) % TINTS.length];
+
+let state = {cat: "All", q: "", sort: "featured"};
+const PAGE = 48; let shown = PAGE;
+try { const s = JSON.parse(localStorage.getItem("shopState") || "{}"); if (s.sort) state.sort = s.sort; } catch (e) {}
+$("sort").value = state.sort;
+
+function renderTiles() {
+  $("tiles").innerHTML = cats.filter(c => c !== "All" && coverFor(c)).map(c =>
+    `<button class="tile" type="button" data-c="${esc(c)}" aria-pressed="${c === state.cat}"><img src="${esc(coverFor(c))}" alt="" loading="lazy"><span>${esc(c)}</span></button>`).join("");
+}
+function renderChips() {
+  renderTiles();
+  $("chips").innerHTML = cats.map(c =>
+    `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c === state.cat}">${esc(c)}</button>`).join("");
+}
+
+function card(p) {
+  const cv = coverFor(p.category);
+  const pic = p.img && /^data:image\//.test(p.img)
+    ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
+    : cv ? `<img class="cover" src="${esc(cv)}" alt="" loading="lazy">`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[p.category] || ICONS._}</svg>`;
+  return `<article class="card">
+    <div class="pic" style="background:${tintFor(p.category)}">${pic}${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
+    <div class="body">
+      <span class="cat">${esc(p.category)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.blurb)}</p>
+      <a class="buy" href="${esc(safeUrl(p.url))}" target="_blank" rel="nofollow sponsored noopener">View on Amazon <span aria-hidden="true">→</span></a>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const q = state.q.trim().toLowerCase();
+  let list = items.filter(p => (state.cat === "All" || p.category === state.cat) &&
+    (!q || [p.title, p.blurb, p.category].join(" ").toLowerCase().includes(q)));
+  if (state.sort === "az") list.sort((a, b) => a.title.localeCompare(b.title));
+  else if (state.sort === "new") list.sort((a, b) => b.i - a.i);
+  else list.sort((a, b) => (!!b.featured - !!a.featured) || a.i - b.i);
+  $("count").textContent = `${list.length} ${list.length === 1 ? "item" : "items"}${state.cat !== "All" ? " in " + state.cat : ""}`;
+  const total = list.length; list = list.slice(0, shown);
+  $("more").hidden = shown >= total;
+  $("more").textContent = `Show more (${total - list.length} left)`;
+  $("grid").innerHTML = list.length ? list.map(card).join("")
+    : `<div class="empty"><p>No products match “${esc(state.q)}”.</p><button type="button" id="clear">Show all products</button></div>`;
+  renderChips();
+}
+
+$("tiles").addEventListener("click", e => { const b = e.target.closest(".tile"); if (!b) return; state.cat = state.cat === b.dataset.c ? "All" : b.dataset.c; shown = PAGE; render(); document.getElementById("grid").scrollIntoView({behavior:"smooth",block:"start"}); });
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.cat = b.dataset.c; shown = PAGE; render(); });
+$("q").addEventListener("input", e => { state.q = e.target.value; shown = PAGE; render(); });
+$("sort").addEventListener("change", e => { state.sort = e.target.value; try { localStorage.setItem("shopState", JSON.stringify({sort: state.sort})); } catch (err) {} render(); });
+$("searchForm").addEventListener("submit", e => e.preventDefault());
+$("grid").addEventListener("click", e => { if (e.target.id === "clear") { state = {...state, cat: "All", q: ""}; $("q").value = ""; render(); } });
+
+$("more").addEventListener("click", () => { shown += PAGE; render(); });
+fetch("gaming.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : []).catch(() => []).then(list => { setProducts(list); render(); });
+}
+</script>
+</body>
+</html>
