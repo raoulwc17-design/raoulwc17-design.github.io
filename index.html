@@ -40,8 +40,8 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 <header class="top">
   <div class="wrap">
     <div class="brand"><span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></span><span id="storeName">Shop My Finds</span></div>
-    <h1 id="headline">Beauty, home and self-care finds</h1>
-    <p id="tagline">Skincare, hair, style and cozy-home favorites in one place. Tap any item to see it on Amazon.</p>
+    <h1 id="headline">Beauty, home, tech and gaming finds</h1>
+    <p id="tagline">Skincare, style, cozy home, headphones, gadgets and gaming gear in one place. Tap any item to see it on Amazon.</p>
     <form class="search" role="search" id="searchForm">
       <label for="q" class="sr" style="position:absolute;left:-9999px">Search products</label>
       <input id="q" type="search" placeholder="Search products…" autocomplete="off">
@@ -123,8 +123,8 @@ footer strong{color:var(--ink)}
 /* ====== EDIT YOUR STORE HERE ====== */
 const STORE = {
   name: "Shop My Finds",
-  headline: "Beauty, home and self-care finds",
-  tagline: "Skincare, hair, style and cozy-home favorites in one place. Tap any item to see it on Amazon.",
+  headline: "Beauty, home, tech and gaming finds",
+  tagline: "Skincare, style, cozy home, headphones, gadgets and gaming gear in one place. Tap any item to see it on Amazon.",
   showSampleNote: false
 };
 /* Each item: title, category, blurb, url (your Amazon affiliate link), optional badge, optional img (data: URI), featured true/false.
@@ -149,8 +149,9 @@ const ICONS = {
 };
 const TINTS = ["#ffe9a8","#ffd3c9","#cfe8ff","#d6f2d9","#eadcff","#ffe1f0"];
 const slug = c => String(c||"").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const COVERS = new Set(["deals","skincare","makeup","hair","nails","fashion","home","wellness","self-care","gift-ideas"]);
-const coverFor = c => COVERS.has(slug(c)) ? "covers/"+slug(c)+".jpg" : "";
+const COVERS = new Set(["controllers","headsets","pc-gear","setup","deals","skincare","makeup","hair","nails","fashion","home","wellness","self-care","gift-ideas"]);
+const COVER_ALIAS = {"gaming":"controllers","headphones-and-audio":"headsets","tech":"pc-gear"};
+const coverFor = c => { const k = COVER_ALIAS[slug(c)] || slug(c); return (COVERS.has(k) ? "covers/"+k+".jpg" : ""); };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//i.test(u || "") ? u : "#";
 
