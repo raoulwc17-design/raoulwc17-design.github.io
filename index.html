@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shop My Finds</title>
-<meta name="claude:search" content="An online storefront that shows a grid of recommended products, each with a button that opens the product on Amazon. Visitors can search, filter by category and sort the items. Bold yellow header band with product tiles in a clean grid, like a curated shop or link-in-bio product page.">
+<meta name="claude:search" content="An online storefront that shows a grid of recommended beauty, hair, fashion, home and self-care products, each with a button that opens the product on Amazon. Visitors can search, filter by category and sort the items. Bold yellow header band with product tiles in a clean grid, like a curated shop or link-in-bio product page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -106,31 +106,69 @@ footer strong{color:var(--ink)}
 /* ====== EDIT YOUR STORE HERE ====== */
 const STORE = {
   name: "Shop My Finds",
-  headline: "Things I actually use and love",
-  tagline: "Every product I recommend, in one place. Tap any item to see it on Amazon.",
-  showSampleNote: true
+  headline: "Beauty, home and self-care finds",
+  tagline: "Skincare, hair, style and cozy-home favorites in one place. Tap any item to see it on Amazon.",
+  showSampleNote: false
 };
 /* Each item: title, category, blurb, url (your Amazon affiliate link), optional badge, optional img (data: URI), featured true/false.
    Items lower in the list count as newer. */
 const PRODUCTS = [
-  {title:"Insulated stainless water bottle", category:"Home & Kitchen", blurb:"Keeps drinks cold all day. Leak-proof lid, fits most cup holders.", url:"https://www.amazon.com/s?k=insulated+stainless+water+bottle&tag=alldeals0a7-20", badge:"Top pick", featured:true},
-  {title:"Wireless earbuds with charging case", category:"Tech", blurb:"Solid battery life and a snug fit for workouts and commutes.", url:"https://www.amazon.com/s?k=wireless+earbuds&tag=alldeals0a7-20", featured:true},
-  {title:"Non-slip yoga mat", category:"Fitness", blurb:"Thick cushioning, grippy on both sides, rolls up small.", url:"https://www.amazon.com/s?k=non+slip+yoga+mat&tag=alldeals0a7-20"},
-  {title:"LED desk lamp with USB port", category:"Office", blurb:"Adjustable brightness and warmth, charges your phone too.", url:"https://www.amazon.com/s?k=led+desk+lamp+usb&tag=alldeals0a7-20"},
-  {title:"Silicone kitchen utensil set", category:"Home & Kitchen", blurb:"Heat-resistant, won't scratch pans, dishwasher safe.", url:"https://www.amazon.com/s?k=silicone+kitchen+utensil+set&tag=alldeals0a7-20"},
-  {title:"Portable phone charger", category:"Tech", blurb:"Slim power bank that tops up a phone more than once.", url:"https://www.amazon.com/s?k=portable+phone+charger&tag=alldeals0a7-20", badge:"Best seller"},
-  {title:"Adjustable resistance bands", category:"Fitness", blurb:"Five strengths with handles and a door anchor for home workouts.", url:"https://www.amazon.com/s?k=resistance+bands+set&tag=alldeals0a7-20"},
-  {title:"Hardcover undated planner", category:"Office", blurb:"Weekly and monthly layouts; start any time of year.", url:"https://www.amazon.com/s?k=undated+planner&tag=alldeals0a7-20"},
-  {title:"Travel packing cubes", category:"Travel", blurb:"Keeps a carry-on organized; compresses clothes neatly.", url:"https://www.amazon.com/s?k=packing+cubes&tag=alldeals0a7-20"}
+  {"title": "Laneige Lip Sleeping Mask", "category": "Skincare", "blurb": "Overnight lip mask that leaves lips soft by morning; a cult favorite.", "url": "https://www.amazon.com/s?k=Laneige+Lip+Sleeping+Mask&tag=alldeals0a7-20", "badge": "Fan favorite", "featured": true},
+  {"title": "CeraVe Moisturizing Cream", "category": "Skincare", "blurb": "Rich, fragrance-free cream with ceramides for dry skin on face and body.", "url": "https://www.amazon.com/s?k=CeraVe+Moisturizing+Cream&tag=alldeals0a7-20"},
+  {"title": "COSRX Snail Mucin Essence", "category": "Skincare", "blurb": "Lightweight hydrating essence that's a staple in K-beauty routines.", "url": "https://www.amazon.com/s?k=COSRX+Advanced+Snail+96+Mucin+Power+Essence&tag=alldeals0a7-20"},
+  {"title": "Hero Mighty Patch", "category": "Skincare", "blurb": "Hydrocolloid pimple patches you stick on overnight.", "url": "https://www.amazon.com/s?k=Hero+Cosmetics+Mighty+Patch+Original&tag=alldeals0a7-20"},
+  {"title": "La Roche-Posay Anthelios Sunscreen", "category": "Skincare", "blurb": "Broad-spectrum SPF that layers well under makeup.", "url": "https://www.amazon.com/s?k=La+Roche-Posay+Anthelios+Melt-in+Milk+Sunscreen+SPF+60&tag=alldeals0a7-20"},
+  {"title": "The Ordinary Niacinamide Serum", "category": "Skincare", "blurb": "Budget-friendly serum aimed at shine and the look of pores.", "url": "https://www.amazon.com/s?k=The+Ordinary+Niacinamide+10%25+%2B+Zinc+1%25&tag=alldeals0a7-20"},
+  {"title": "Bioderma Sensibio Micellar Water", "category": "Skincare", "blurb": "Gentle no-rinse makeup remover and cleanser.", "url": "https://www.amazon.com/s?k=Bioderma+Sensibio+H2O+Micellar+Water&tag=alldeals0a7-20"},
+  {"title": "Neutrogena Hydro Boost Water Gel", "category": "Skincare", "blurb": "Light gel moisturizer with hyaluronic acid.", "url": "https://www.amazon.com/s?k=Neutrogena+Hydro+Boost+Water+Gel&tag=alldeals0a7-20"},
+  {"title": "Maybelline Sky High Mascara", "category": "Makeup", "blurb": "Lengthening mascara with a flexible brush for long, separated lashes.", "url": "https://www.amazon.com/s?k=Maybelline+Lash+Sensational+Sky+High+Mascara&tag=alldeals0a7-20", "badge": "Best seller"},
+  {"title": "e.l.f. Power Grip Primer", "category": "Makeup", "blurb": "Gel primer that helps makeup stay put all day.", "url": "https://www.amazon.com/s?k=e.l.f.+Power+Grip+Primer&tag=alldeals0a7-20"},
+  {"title": "e.l.f. Halo Glow Liquid Filter", "category": "Makeup", "blurb": "Soft-focus glow you can wear alone or mix into foundation.", "url": "https://www.amazon.com/s?k=e.l.f.+Halo+Glow+Liquid+Filter&tag=alldeals0a7-20"},
+  {"title": "NYX Butter Gloss", "category": "Makeup", "blurb": "Non-sticky lip gloss in lots of shades.", "url": "https://www.amazon.com/s?k=NYX+Butter+Gloss&tag=alldeals0a7-20"},
+  {"title": "Real Techniques Miracle Sponge", "category": "Makeup", "blurb": "Makeup blending sponge for a smooth, even finish.", "url": "https://www.amazon.com/s?k=Real+Techniques+Miracle+Complexion+Sponge&tag=alldeals0a7-20"},
+  {"title": "Lighted Makeup Vanity Mirror", "category": "Makeup", "blurb": "Mirror with built-in lights for doing makeup anywhere.", "url": "https://www.amazon.com/s?k=lighted+makeup+vanity+mirror&tag=alldeals0a7-20"},
+  {"title": "Revlon One-Step Volumizer", "category": "Hair", "blurb": "Hair dryer and round brush in one for a quick blowout.", "url": "https://www.amazon.com/s?k=Revlon+One-Step+Volumizer+Hair+Dryer+Brush&tag=alldeals0a7-20", "badge": "Trending"},
+  {"title": "Kitsch Satin Pillowcase", "category": "Hair", "blurb": "Satin pillowcase that's gentler on hair and skin than cotton.", "url": "https://www.amazon.com/s?k=Kitsch+Satin+Pillowcase&tag=alldeals0a7-20"},
+  {"title": "Heatless Curling Rod Headband", "category": "Hair", "blurb": "Overnight curls with no heat tools.", "url": "https://www.amazon.com/s?k=heatless+curling+rod+headband&tag=alldeals0a7-20"},
+  {"title": "Olaplex No. 3 Hair Perfector", "category": "Hair", "blurb": "At-home bond treatment for dry or color-treated hair.", "url": "https://www.amazon.com/s?k=Olaplex+No.+3+Hair+Perfector&tag=alldeals0a7-20"},
+  {"title": "Wet Brush Original Detangler", "category": "Hair", "blurb": "Detangling brush that glides through wet or dry hair.", "url": "https://www.amazon.com/s?k=Wet+Brush+Original+Detangler&tag=alldeals0a7-20"},
+  {"title": "Large Claw Clips Set", "category": "Hair", "blurb": "Sturdy claw clips for thick hair in neutral colors.", "url": "https://www.amazon.com/s?k=large+claw+clips+for+thick+hair&tag=alldeals0a7-20"},
+  {"title": "Silk Scrunchies Pack", "category": "Hair", "blurb": "Soft scrunchies that are less likely to crease hair.", "url": "https://www.amazon.com/s?k=silk+scrunchies+pack&tag=alldeals0a7-20"},
+  {"title": "UGG Tasman Slipper", "category": "Fashion", "blurb": "Cozy suede slipper you can wear indoors and out.", "url": "https://www.amazon.com/s?k=UGG+Tasman+slipper+women&tag=alldeals0a7-20"},
+  {"title": "Gold Hoop Earrings Set", "category": "Fashion", "blurb": "Everyday hoops in a few sizes to mix and match.", "url": "https://www.amazon.com/s?k=gold+hoop+earrings+set+for+women&tag=alldeals0a7-20"},
+  {"title": "Small Crossbody Bag", "category": "Fashion", "blurb": "Hands-free bag for phone, keys and cards.", "url": "https://www.amazon.com/s?k=small+crossbody+bag+for+women&tag=alldeals0a7-20"},
+  {"title": "Satin Pajama Set", "category": "Fashion", "blurb": "Silky button-up pajama set for lounging.", "url": "https://www.amazon.com/s?k=satin+pajama+set+women&tag=alldeals0a7-20"},
+  {"title": "Fleece-Lined Leggings", "category": "Fashion", "blurb": "Warm leggings for cold-weather days.", "url": "https://www.amazon.com/s?k=fleece+lined+leggings+women&tag=alldeals0a7-20"},
+  {"title": "Oversized Hoodie", "category": "Fashion", "blurb": "Relaxed-fit hoodie for comfy everyday wear.", "url": "https://www.amazon.com/s?k=oversized+hoodie+women&tag=alldeals0a7-20"},
+  {"title": "Stanley Quencher Tumbler", "category": "Home", "blurb": "40 oz insulated tumbler with handle and straw that fits cup holders.", "url": "https://www.amazon.com/s?k=Stanley+Quencher+H2.0+40+oz+tumbler&tag=alldeals0a7-20", "badge": "Trending", "featured": true},
+  {"title": "Owala FreeSip Water Bottle", "category": "Home", "blurb": "Insulated bottle that lets you sip through a straw or swig from the top.", "url": "https://www.amazon.com/s?k=Owala+FreeSip+water+bottle&tag=alldeals0a7-20"},
+  {"title": "Sherpa Fleece Throw Blanket", "category": "Home", "blurb": "Plush reversible throw for the couch.", "url": "https://www.amazon.com/s?k=Bedsure+sherpa+fleece+throw+blanket&tag=alldeals0a7-20"},
+  {"title": "Yankee Candle Large Jar", "category": "Home", "blurb": "Long-burning scented candle in lots of fragrances.", "url": "https://www.amazon.com/s?k=Yankee+Candle+large+jar+candle&tag=alldeals0a7-20"},
+  {"title": "Bissell Little Green Cleaner", "category": "Home", "blurb": "Portable spot cleaner for carpet, upholstery and car seats.", "url": "https://www.amazon.com/s?k=Bissell+Little+Green+portable+carpet+cleaner&tag=alldeals0a7-20"},
+  {"title": "Essential Oil Diffuser", "category": "Home", "blurb": "Ultrasonic diffuser with soft light for a calm room.", "url": "https://www.amazon.com/s?k=essential+oil+diffuser&tag=alldeals0a7-20"},
+  {"title": "Bala Bangles Wrist & Ankle Weights", "category": "Wellness", "blurb": "Stylish wearable weights for walks, Pilates or barre.", "url": "https://www.amazon.com/s?k=Bala+Bangles&tag=alldeals0a7-20"},
+  {"title": "Gaiam Yoga Mat", "category": "Wellness", "blurb": "Grippy, printed mat for yoga and stretching.", "url": "https://www.amazon.com/s?k=Gaiam+yoga+mat&tag=alldeals0a7-20"},
+  {"title": "Vital Proteins Collagen Peptides", "category": "Wellness", "blurb": "Unflavored collagen powder that mixes into coffee or smoothies.", "url": "https://www.amazon.com/s?k=Vital+Proteins+Collagen+Peptides&tag=alldeals0a7-20"},
+  {"title": "Fitbit Inspire 3", "category": "Wellness", "blurb": "Slim fitness tracker for steps, sleep and heart rate.", "url": "https://www.amazon.com/s?k=Fitbit+Inspire+3&tag=alldeals0a7-20"},
+  {"title": "Electric Heating Pad", "category": "Wellness", "blurb": "Soft heating pad with auto shut-off for cramps and sore muscles.", "url": "https://www.amazon.com/s?k=electric+heating+pad+auto+shut+off&tag=alldeals0a7-20"},
+  {"title": "Dr Teal's Epsom Salt Soak", "category": "Self-care", "blurb": "Lavender Epsom salt bath soak for a relaxing night in.", "url": "https://www.amazon.com/s?k=Dr+Teal%27s+Epsom+Salt+Soak+Lavender&tag=alldeals0a7-20"},
+  {"title": "Jade Roller & Gua Sha Set", "category": "Self-care", "blurb": "Facial roller and gua sha stone for a cooling massage.", "url": "https://www.amazon.com/s?k=jade+roller+and+gua+sha+set&tag=alldeals0a7-20"},
+  {"title": "Burt's Bees Gift Set", "category": "Self-care", "blurb": "Lip balm and skincare minis, an easy gift.", "url": "https://www.amazon.com/s?k=Burt%27s+Bees+gift+set&tag=alldeals0a7-20"},
+  {"title": "Spa Headband & Wristband Set", "category": "Self-care", "blurb": "Soft headband and wristbands to keep water off while washing your face.", "url": "https://www.amazon.com/s?k=spa+headband+and+wristband+set&tag=alldeals0a7-20"}
 ];
 /* ================================== */
 
 const ICONS = {
+  "Skincare":'<path d="M9 3h6v4H9zM7 7h10v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M10 12h4"/>',
+  "Makeup":'<path d="M10 3h4l1 7H9z"/><rect x="8" y="10" width="8" height="11" rx="1"/>',
+  "Hair":'<path d="M5 21c0-9 3-16 7-16s7 7 7 16"/><path d="M9 21c0-6 1-10 3-12M15 21c0-6-1-10-3-12"/>',
+  "Fashion":'<path d="M8 3l-5 4 3 3 2-1v12h8V9l2 1 3-3-5-4c0 2-2 3-4 3S8 5 8 3z"/>',
+  "Home":'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  "Wellness":'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
+  "Self-care":'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>',
   "Home & Kitchen":'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  "Tech":'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
-  "Fitness":'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
-  "Office":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
-  "Travel":'<rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M4 12h16"/>',
+  "Tech & Gadgets":'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+  "Gaming":'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/>',
   _:'<path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/>'
 };
 const TINTS = ["#ffe9a8","#ffd3c9","#cfe8ff","#d6f2d9","#eadcff","#ffe1f0"];
