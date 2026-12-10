@@ -122,6 +122,39 @@ def footer():
 """
 
 
+# Homepage "Best sellers" row: every product with "direct": true (the user's own
+# SiteStripe links), in this order first, then any others.
+BEST_ORDER = ["Laneige Lip Sleeping Mask", "Stanley Quencher Tumbler", "Sol de Janeiro Brazilian Bum Bum Cream",
+    "UGG Tasman Slipper", "CeraVe Moisturizing Cream", "Owala FreeSip Water Bottle", "COSRX Snail Mucin Essence",
+    "Burt's Bees Gift Set", "Tree Hut Shea Sugar Scrub", "e.l.f. Power Grip Primer", "Revlon One-Step Volumizer",
+    "Maybelline Sky High Mascara", "Summer Fridays Lip Butter Balm", "Kitsch Satin Pillowcase", "Bissell Little Green Cleaner",
+    "Mielle Rosemary Mint Hair Oil", "medicube Zero Pore Pads", "Aquaphor Healing Ointment", "Wet Brush Original Detangler",
+    "Yankee Candle Large Jar"]
+
+
+def build_best(products, pins):
+    best = [p for p in products if p.get("direct") and str(p.get("url", "")).startswith("https://")]
+    rank = {t: i for i, t in enumerate(BEST_ORDER)}
+    best.sort(key=lambda p: (rank.get(p["title"], 999), products.index(p)))
+    rows = []
+    for p in best:
+        s = slugify(p["title"])
+        img = next((f"pins/{s}{e}" for e in (".jpg", ".png") if s + e in pins), None)
+        if not img:
+            cover = next((g[4] for c, g in GUIDES.items() if c == p.get("category")), "gift-ideas")
+            img = f"covers/{cover}.jpg"
+        rows.append(f'<article class="bcard"><div class="bimg"><img src="{esc(img)}" alt="{esc(p["title"])}" loading="lazy" width="600" height="400"><span class="bb">Best seller</span></div>'
+                    f'<div class="bt"><h3>{esc(p["title"])}</h3><a href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener">See it on Amazon →</a></div></article>')
+    path = os.path.join(ROOT, "index.html")
+    html_ = open(path).read()
+    a, b = "<!--BESTSELLERS:START-->", "<!--BESTSELLERS:END-->"
+    if a in html_ and b in html_:
+        pre, rest = html_.split(a, 1)
+        _, post = rest.split(b, 1)
+        open(path, "w").write(pre + a + "\n" + "\n".join(rows) + "\n" + b + post)
+    return len(rows)
+
+
 def main():
     products = json.load(open(os.path.join(ROOT, "products.json")))
     pins = set(os.listdir(os.path.join(ROOT, "pins")))
@@ -182,6 +215,7 @@ def main():
     sm += [f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
     sm.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+    print("best sellers:", build_best(products, pins))
     for b in built:
         print(b)
 
