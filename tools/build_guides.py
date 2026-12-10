@@ -96,7 +96,7 @@ def head(title, desc, url, image):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Shop My Finds">
+<meta property="og:site_name" content="Deal Cart Daily">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(url)}">
@@ -110,14 +110,14 @@ def head(title, desc, url, image):
 
 
 def nav_links(exclude=None):
-    return "".join(f'<a href="{SITE}/guides/{g[0]}.html">{esc(g[2][0].upper() + g[2][1:])}</a>'
+    return "".join(f'<a href="{g[0]}.html">{esc(g[2][0].upper() + g[2][1:])}</a>'
                    for c, g in GUIDES.items() if c != exclude)
 
 
 def footer():
     return f"""<section class="wrap more"><h2>More gift guides</h2><div class="links">{{links}}</div></section>
 <footer><div class="wrap"><p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Links on this page are affiliate links, which means I may earn a small commission at no extra cost to you. Prices and availability are shown on Amazon and may change.</p>
-<p>© {YEAR} <a href="{SITE}/" style="color:inherit">Shop My Finds</a> · Updated {TODAY}</p></div></footer>
+<p>© {YEAR} <a href="../" style="color:inherit">Deal Cart Daily</a> · Updated {TODAY}</p></div></footer>
 </body></html>
 """
 
@@ -136,8 +136,8 @@ def main():
             s = slugify(p["title"])
             for ext in (".jpg", ".png"):
                 if s + ext in pins:
-                    return f"{SITE}/pins/{s}{ext}", ""
-            return f"{SITE}/covers/{cover}.jpg", "cv"
+                    return f"../pins/{s}{ext}", ""
+            return f"../covers/{cover}.jpg", "cv"
         # pins with real pin images first, then featured, then newest
         items.sort(key=lambda p: (img_for(p)[1] != "", not p.get("featured"), -products.index(p)))
         pinned_n = sum(1 for p in items if img_for(p)[1] == "")
@@ -146,7 +146,7 @@ def main():
         desc = f"{intro} {len(items)} hand-picked {h1.lower()}."[:300]
         out = [head(title, desc, url, f"{SITE}/covers/{cover}.jpg")]
         out.append(f"""<header class="top"><div class="wrap">
-<a class="home" href="{SITE}/">← Shop My Finds</a>
+<a class="home" href="../">← Deal Cart Daily</a>
 <h1>{esc(h1[0].upper() + h1[1:])}</h1>
 <p>{esc(intro)}</p>
 <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
@@ -164,15 +164,15 @@ def main():
         built.append((slug, h1, len(items)))
 
     # guides index
-    idx = [head("Gift Guides & Amazon Finds | Shop My Finds",
+    idx = [head("Gift Guides & Amazon Finds | Deal Cart Daily",
                 "Gift guides for her, cozy home, skincare, makeup, gaming and tech, with picks you can shop on Amazon.",
                 f"{SITE}/guides/", f"{SITE}/covers/gift-ideas.jpg")]
-    idx.append(f"""<header class="top"><div class="wrap"><a class="home" href="{SITE}/">← Shop My Finds</a>
+    idx.append(f"""<header class="top"><div class="wrap"><a class="home" href="../">← Deal Cart Daily</a>
 <h1>Gift guides</h1><p>Pick a guide to browse hand-picked finds.</p></div></header>
 <main class="wrap"><div class="grid">""")
     for c, g in GUIDES.items():
         if any(b[0] == g[0] for b in built):
-            idx.append(f'<article class="card"><img class="cv" src="{SITE}/covers/{g[4]}.jpg" alt="" loading="lazy"><div class="body"><h2>{esc(g[2][0].upper()+g[2][1:])}</h2><p>{esc(g[3])}</p><a class="buy" href="{SITE}/guides/{g[0]}.html">Open guide →</a></div></article>')
+            idx.append(f'<article class="card"><img class="cv" src="../covers/{g[4]}.jpg" alt="" loading="lazy"><div class="body"><h2>{esc(g[2][0].upper()+g[2][1:])}</h2><p>{esc(g[3])}</p><a class="buy" href="{g[0]}.html">Open guide →</a></div></article>')
     idx.append("</div></main>")
     idx.append(footer().replace("{links}", nav_links()))
     open(os.path.join(ROOT, "guides", "index.html"), "w").write("\n".join(idx))
