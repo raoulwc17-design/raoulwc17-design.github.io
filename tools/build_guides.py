@@ -70,6 +70,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
 .top h1{font-size:clamp(30px,5.5vw,48px);line-height:1.08;margin:18px 0 10px}
 .top p{margin:0;max-width:60ch;font-size:17px}.disc{font-size:13px;margin-top:14px!important;opacity:.85}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;padding-block:26px 40px}
+html{scroll-padding-top:16px}.card:target{outline:3px solid var(--acc)}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -153,7 +154,7 @@ def main():
         for p in items:
             src, cls = img_for(p)
             badge = f'<span class="badge">{esc(p["badge"])}</span>' if p.get("badge") else ""
-            out.append(f"""<article class="card"><img class="{cls}" src="{esc(src)}" alt="{esc(p['title'])}" loading="lazy" width="600" height="400">
+            out.append(f"""<article class="card" id="{slugify(p['title'])}"><img class="{cls}" src="{esc(src)}" alt="{esc(p['title'])}" loading="lazy" width="600" height="400">
 <div class="body">{badge}<h2>{esc(p['title'])}</h2><p>{esc(p.get('blurb'))}</p>
 <a class="buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener">See it on Amazon →</a></div></article>""")
         out.append("</div></main>")
