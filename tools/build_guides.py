@@ -1,0 +1,188 @@
+"""Build crawlable gift-guide pages from products.json.
+
+Run from the repo root:  python3 tools/build_guides.py
+Writes guides/<slug>.html, guides/index.html and sitemap.xml.
+Pinterest pins should link to these pages (not straight to Amazon):
+they rank in Google, show real content to Pinterest's crawler, and
+let one pin click lead to several possible purchases.
+"""
+import json, os, re, html, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = "https://raoulwc17-design.github.io"
+MAX_ITEMS = 60
+YEAR = datetime.date.today().year
+TODAY = datetime.date.today().isoformat()
+
+# category -> (slug, page title, h1, intro, cover)
+GUIDES = {
+    "Gift ideas": ("christmas-gift-ideas-for-her", f"Christmas Gift Ideas for Her {YEAR} (Amazon Finds)",
+                   "Christmas gift ideas for her",
+                   "Easy, well-loved gifts for moms, sisters, best friends and coworkers. Cozy picks, beauty sets and little luxuries, all a tap away on Amazon.", "gift-ideas"),
+    "Skincare": ("drugstore-skincare-finds", f"Best Drugstore Skincare Finds on Amazon ({YEAR})",
+                 "Drugstore skincare favorites",
+                 "Cleansers, moisturizers, serums and sunscreens that people repurchase again and again, from brands you already know.", "skincare"),
+    "Makeup": ("makeup-finds", f"Viral Makeup Finds on Amazon ({YEAR})",
+               "Makeup finds worth trying",
+               "Concealers, primers, mascaras and glow products that show up in everyone's makeup bag.", "makeup"),
+    "Hair": ("hair-care-and-tools", f"Hair Tools & Hair Care Favorites on Amazon ({YEAR})",
+             "Hair tools and hair care",
+             "Dryers, brushes, styling tools and treatments for good hair days at home.", "hair"),
+    "Nails": ("at-home-nail-finds", f"At-Home Nail Kits & Nail Care Finds ({YEAR})",
+              "At-home nail finds",
+              "Gel kits, press-ons and nail care for salon-style nails without the salon.", "nails"),
+    "Self-care": ("self-care-gift-ideas", f"Self-Care Gift Ideas & Pamper Night Finds ({YEAR})",
+                  "Self-care and pamper night finds",
+                  "Bath soaks, sleep helpers and cozy extras for a slow night in, or a gift for someone who needs one.", "self-care"),
+    "Wellness": ("wellness-and-fitness-finds", f"Wellness & At-Home Fitness Finds on Amazon ({YEAR})",
+                 "Wellness and at-home fitness",
+                 "Yoga mats, bands, trackers and everyday wellness gear for building better habits.", "wellness"),
+    "Home": ("cozy-home-finds", f"Cozy Home Finds on Amazon ({YEAR})",
+             "Cozy home finds",
+             "Blankets, candles, lighting and little kitchen helpers that make home feel warmer.", "home"),
+    "Fashion": ("cozy-winter-fashion-finds", f"Cozy Winter Fashion Finds on Amazon ({YEAR})",
+                "Cozy winter fashion",
+                "Puffers, fleece, leggings, slippers and everyday bags for cold-weather outfits.", "fashion"),
+    "Deals": ("amazon-deals-today", "Amazon Deals Worth Checking Today",
+              "Amazon deals worth checking",
+              "Quick links to Amazon's sale pages and discounted picks. Prices change often, so check the current price on Amazon.", "deals"),
+    "Gaming": ("gaming-gift-ideas", f"Gaming Gift Ideas {YEAR}: Controllers, Headsets & Setup Gear",
+               "Gaming gift ideas",
+               "Controllers, headsets, chairs and setup upgrades for console and PC players.", "controllers"),
+    "Headphones & Audio": ("headphones-and-earbuds", f"Headphones & Earbuds Picks on Amazon ({YEAR})",
+                           "Headphones and earbuds",
+                           "Wireless earbuds, over-ear headphones and speakers for every budget.", "headsets"),
+    "Tech": ("tech-gadget-gift-ideas", f"Tech Gadget Gift Ideas on Amazon ({YEAR})",
+             "Tech gadget gift ideas",
+             "Chargers, smart home helpers and handy gadgets that make great stocking stuffers and gifts.", "pc-gear"),
+}
+
+esc = lambda s: html.escape(str(s or ""), quote=True)
+slugify = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+CSS = """
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#f3f1ec);--soft:light-dark(#5d5d5d,#b2afa8);--line:light-dark(#e7e4dd,#2c2c2c);--card:light-dark(#fff,#1b1b1b);--sun:light-dark(#ffd84d,#3a3110);--sunink:light-dark(#141414,#ffe58a);--acc:#e8432e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+.top{background:var(--sun);color:var(--sunink);padding-block:28px 30px}
+.top a.home{color:inherit;font:800 15px Archivo,sans-serif;text-decoration:none}
+.top h1{font-size:clamp(30px,5.5vw,48px);line-height:1.08;margin:18px 0 10px}
+.top p{margin:0;max-width:60ch;font-size:17px}.disc{font-size:13px;margin-top:14px!important;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px;padding-block:26px 40px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h2{font-size:18px;line-height:1.2}.card p{margin:0;font-size:15px;color:var(--soft);flex:1}
+.badge{align-self:flex-start;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.buy{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.more{border-top:1.5px solid var(--line);padding-block:26px}.more h2{font-size:20px;margin-bottom:12px}
+.links{display:flex;flex-wrap:wrap;gap:8px}.links a{padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+footer{border-top:1.5px solid var(--line);padding-block:24px 40px;color:var(--soft);font-size:14px}
+"""
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
+         '<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">')
+
+
+def head(title, desc, url, image):
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<link rel="canonical" href="{esc(url)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shop My Finds">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{esc(url)}">
+<meta property="og:image" content="{esc(image)}">
+<meta name="twitter:card" content="summary_large_image">
+{FONTS}
+<style>{CSS}</style>
+</head>
+<body>
+"""
+
+
+def nav_links(exclude=None):
+    return "".join(f'<a href="{SITE}/guides/{g[0]}.html">{esc(g[2][0].upper() + g[2][1:])}</a>'
+                   for c, g in GUIDES.items() if c != exclude)
+
+
+def footer():
+    return f"""<section class="wrap more"><h2>More gift guides</h2><div class="links">{{links}}</div></section>
+<footer><div class="wrap"><p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Links on this page are affiliate links, which means I may earn a small commission at no extra cost to you. Prices and availability are shown on Amazon and may change.</p>
+<p>© {YEAR} <a href="{SITE}/" style="color:inherit">Shop My Finds</a> · Updated {TODAY}</p></div></footer>
+</body></html>
+"""
+
+
+def main():
+    products = json.load(open(os.path.join(ROOT, "products.json")))
+    pins = set(os.listdir(os.path.join(ROOT, "pins")))
+    os.makedirs(os.path.join(ROOT, "guides"), exist_ok=True)
+    built = []
+    for cat, (slug, title, h1, intro, cover) in GUIDES.items():
+        items = [p for p in products if p.get("category") == cat and str(p.get("url", "")).startswith("https://")]
+        if not items:
+            continue
+
+        def img_for(p):
+            s = slugify(p["title"])
+            for ext in (".jpg", ".png"):
+                if s + ext in pins:
+                    return f"{SITE}/pins/{s}{ext}", ""
+            return f"{SITE}/covers/{cover}.jpg", "cv"
+        # pins with real pin images first, then featured, then newest
+        items.sort(key=lambda p: (img_for(p)[1] != "", not p.get("featured"), -products.index(p)))
+        items = items[:MAX_ITEMS]
+        url = f"{SITE}/guides/{slug}.html"
+        desc = f"{intro} {len(items)} hand-picked {h1.lower()}."[:300]
+        out = [head(title, desc, url, f"{SITE}/covers/{cover}.jpg")]
+        out.append(f"""<header class="top"><div class="wrap">
+<a class="home" href="{SITE}/">← Shop My Finds</a>
+<h1>{esc(h1[0].upper() + h1[1:])}</h1>
+<p>{esc(intro)}</p>
+<p class="disc">As an Amazon Associate I earn from qualifying purchases.</p>
+</div></header>
+<main class="wrap"><div class="grid">""")
+        for p in items:
+            src, cls = img_for(p)
+            badge = f'<span class="badge">{esc(p["badge"])}</span>' if p.get("badge") else ""
+            out.append(f"""<article class="card"><img class="{cls}" src="{esc(src)}" alt="{esc(p['title'])}" loading="lazy" width="600" height="400">
+<div class="body">{badge}<h2>{esc(p['title'])}</h2><p>{esc(p.get('blurb'))}</p>
+<a class="buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener">See it on Amazon →</a></div></article>""")
+        out.append("</div></main>")
+        out.append(footer().replace("{links}", nav_links(cat)))
+        open(os.path.join(ROOT, "guides", slug + ".html"), "w").write("\n".join(out))
+        built.append((slug, h1, len(items)))
+
+    # guides index
+    idx = [head("Gift Guides & Amazon Finds | Shop My Finds",
+                "Gift guides for her, cozy home, skincare, makeup, gaming and tech, with picks you can shop on Amazon.",
+                f"{SITE}/guides/", f"{SITE}/covers/gift-ideas.jpg")]
+    idx.append(f"""<header class="top"><div class="wrap"><a class="home" href="{SITE}/">← Shop My Finds</a>
+<h1>Gift guides</h1><p>Pick a guide to browse hand-picked finds.</p></div></header>
+<main class="wrap"><div class="grid">""")
+    for c, g in GUIDES.items():
+        if any(b[0] == g[0] for b in built):
+            idx.append(f'<article class="card"><img class="cv" src="{SITE}/covers/{g[4]}.jpg" alt="" loading="lazy"><div class="body"><h2>{esc(g[2][0].upper()+g[2][1:])}</h2><p>{esc(g[3])}</p><a class="buy" href="{SITE}/guides/{g[0]}.html">Open guide →</a></div></article>')
+    idx.append("</div></main>")
+    idx.append(footer().replace("{links}", nav_links()))
+    open(os.path.join(ROOT, "guides", "index.html"), "w").write("\n".join(idx))
+
+    urls = [f"{SITE}/", f"{SITE}/gaming.html", f"{SITE}/guides/"] + [f"{SITE}/guides/{b[0]}.html" for b in built]
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm += [f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
+    sm.append("</urlset>")
+    open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
+    for b in built:
+        print(b)
+
+
+if __name__ == "__main__":
+    main()

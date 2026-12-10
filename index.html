@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop My Finds</title>
-<meta name="claude:search" content="An online storefront that shows a grid of recommended beauty, hair, fashion, home and self-care products, each with a button that opens the product on Amazon. Visitors can search, filter by category and sort the items. Bold yellow header band with product tiles in a clean grid, like a curated shop or link-in-bio product page.">
+<title>Shop My Finds: Christmas Gift Ideas, Beauty & Cozy Amazon Finds</title>
+<meta name="description" content="Hand-picked Amazon finds: Christmas gift ideas for her, drugstore skincare, makeup, cozy home, self-care, gaming and tech. Browse by category and shop on Amazon.">
+<link rel="canonical" href="https://raoulwc17-design.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shop My Finds">
+<meta property="og:title" content="Shop My Finds: gift ideas and Amazon finds">
+<meta property="og:description" content="Christmas gift ideas, beauty favorites, cozy home and gaming gear, all in one place.">
+<meta property="og:url" content="https://raoulwc17-design.github.io/">
+<meta property="og:image" content="https://raoulwc17-design.github.io/covers/gift-ideas.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +81,26 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .tile span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#141414;font-weight:700;font-size:14px;padding:5px 11px;border-radius:999px}
 .tile[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
 </style>
+<style>
+.guides{padding-top:24px}.guides h2{font-size:22px;margin:0 0 12px}
+.glinks{display:flex;gap:8px;flex-wrap:wrap}
+.glinks a{padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
+.glinks a.hot{background:var(--acc);color:var(--accink)}
+</style>
+<section class="wrap guides" aria-label="Gift guides">
+  <h2>Gift guides</h2>
+  <div class="glinks">
+    <a class="hot" href="guides/christmas-gift-ideas-for-her.html">🎁 Christmas gifts for her</a>
+    <a href="guides/self-care-gift-ideas.html">Self-care gifts</a>
+    <a href="guides/drugstore-skincare-finds.html">Drugstore skincare</a>
+    <a href="guides/makeup-finds.html">Makeup finds</a>
+    <a href="guides/cozy-home-finds.html">Cozy home</a>
+    <a href="guides/cozy-winter-fashion-finds.html">Winter fashion</a>
+    <a href="guides/gaming-gift-ideas.html">Gaming gifts</a>
+    <a href="guides/tech-gadget-gift-ideas.html">Tech gifts</a>
+    <a href="guides/">All guides →</a>
+  </div>
+</section>
 <section class="wrap cats" aria-label="Shop by category">
   <h2>Shop by category</h2>
   <div class="tiles" id="tiles"></div>
