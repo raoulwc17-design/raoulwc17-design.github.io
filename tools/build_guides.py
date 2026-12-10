@@ -140,7 +140,8 @@ def main():
             return f"{SITE}/covers/{cover}.jpg", "cv"
         # pins with real pin images first, then featured, then newest
         items.sort(key=lambda p: (img_for(p)[1] != "", not p.get("featured"), -products.index(p)))
-        items = items[:MAX_ITEMS]
+        pinned_n = sum(1 for p in items if img_for(p)[1] == "")
+        items = items[:max(MAX_ITEMS, pinned_n)]  # every pinned product always gets a spot
         url = f"{SITE}/guides/{slug}.html"
         desc = f"{intro} {len(items)} hand-picked {h1.lower()}."[:300]
         out = [head(title, desc, url, f"{SITE}/covers/{cover}.jpg")]
