@@ -9,7 +9,7 @@ let one pin click lead to several possible purchases.
 import json, os, re, html, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = "https://raoulwc17-design.github.io"
+SITE = "https://dealcartdaily.com"
 MAX_ITEMS = 60
 YEAR = datetime.date.today().year
 TODAY = datetime.date.today().isoformat()
