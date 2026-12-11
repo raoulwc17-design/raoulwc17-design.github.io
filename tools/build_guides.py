@@ -155,6 +155,42 @@ def build_best(products, pins):
     return len(rows)
 
 
+def build_ig_page(products):
+    """ig/index.html: the 'link in bio' page. Newest Instagram post first, each item tappable."""
+    path = os.path.join(ROOT, "ig", "posted.json")
+    if not os.path.exists(path):
+        return 0
+    posts = [x for x in json.load(open(path)) if x.get("media_id")]
+    posts.sort(key=lambda x: x.get("date", ""), reverse=True)
+    byt = {p["title"]: p for p in products}
+    out = [head("Shop my Instagram posts | Deal Cart Daily",
+                "Tap any item from a Deal Cart Daily Instagram post to see it on Amazon.",
+                f"{SITE}/ig/", f"{SITE}/covers/gift-ideas.jpg")]
+    out.append('''<style>.post{display:grid;grid-template-columns:80px 1fr;gap:16px;padding:18px 0;border-bottom:1.5px solid var(--line)}
+.post>img{width:80px;aspect-ratio:4/5;object-fit:cover;border-radius:12px}.post h2{font-size:19px;margin:2px 0 10px}
+.post .date{font-size:13px;color:var(--soft)}.items{display:flex;flex-direction:column;gap:8px}
+.items a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.items a b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px}
+.items a span{flex:1}.items a i{font-style:normal;color:var(--acc);font-weight:700}</style>''')
+    out.append(f"""<header class="top"><div class="wrap"><a class="home" href="../">← Deal Cart Daily</a>
+<h1>Shop my Instagram posts</h1><p>Find the post you saw, then tap the number of the item you want.</p>
+<p class="disc">As an Amazon Associate I earn from qualifying purchases.</p></div></header><main class="wrap">""")
+    for x in posts:
+        rows = []
+        for i, t in enumerate(x.get("products", []), 1):
+            p = byt.get(t)
+            if p and str(p.get("url", "")).startswith("https://"):
+                rows.append(f'<a href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"><b>{i}</b><span>{esc(t)}</span><i>Shop →</i></a>')
+        if not rows:
+            continue
+        out.append(f'''<section class="post" id="{esc(x["slug"])}"><img src="{esc(x["slug"])}/01.jpg" alt="" loading="lazy">
+<div><span class="date">{esc(x.get("date",""))}</span><h2>{esc(x.get("title",""))}</h2><div class="items">{"".join(rows)}</div></div></section>''')
+    out.append(f'''</main><section class="wrap more"><h2>Browse more</h2><div class="links"><a href="../">Full store</a>{"".join(f'<a href="../guides/{g[0]}.html">{esc(g[2][0].upper()+g[2][1:])}</a>' for g in list(GUIDES.values())[:6])}</div></section>
+<footer><div class="wrap"><p><strong>Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases. Prices and availability are shown on Amazon and may change.</p></div></footer></body></html>''')
+    open(os.path.join(ROOT, "ig", "index.html"), "w").write("\n".join(out))
+    return len(posts)
+
+
 def main():
     products = json.load(open(os.path.join(ROOT, "products.json")))
     pins = set(os.listdir(os.path.join(ROOT, "pins")))
@@ -210,12 +246,13 @@ def main():
     idx.append(footer().replace("{links}", nav_links()))
     open(os.path.join(ROOT, "guides", "index.html"), "w").write("\n".join(idx))
 
-    urls = [f"{SITE}/", f"{SITE}/gaming.html", f"{SITE}/guides/"] + [f"{SITE}/guides/{b[0]}.html" for b in built]
+    urls = [f"{SITE}/", f"{SITE}/gaming.html", f"{SITE}/guides/", f"{SITE}/ig/"] + [f"{SITE}/guides/{b[0]}.html" for b in built]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>" for u in urls]
     sm.append("</urlset>")
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     print("best sellers:", build_best(products, pins))
+    print("ig posts:", build_ig_page(products))
     for b in built:
         print(b)
 
