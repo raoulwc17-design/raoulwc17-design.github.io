@@ -1,6 +1,7 @@
 """Render an Instagram carousel (1080x1350 JPEG slides, 4:5).
 
 Usage: python3 tools/make_ig.py spec.json out_dir
+   or: python3 tools/make_ig.py --story '<product json>' "<label>" <item number> "<post title>" out.jpg  (1080x1920 Story)
 spec.json = {"title": "Christmas gifts she'll actually use",
              "kicker": "Gift guide",            # small line above the title
              "products": [<product objects from products.json>, ...]}   # 3-8 items
@@ -118,7 +119,45 @@ def outro():
     return im
 
 
+def story(p, label, n, post_title):
+    """9:16 Story slide (1080x1920) for one product from today's carousel."""
+    SW, SH = 1080, 1920
+    bg, acc = PAL.get(p.get("category"), ("#F6E4E0", ACC))
+    im = Image.new("RGB", (SW, SH), bg)
+    cv_path = os.path.join(ROOT, "covers", slug(p.get("category", "gift-ideas")) + ".jpg")
+    if not os.path.exists(cv_path):
+        cv_path = os.path.join(ROOT, "covers", "gift-ideas.jpg")
+    im.paste(Image.open(cv_path).convert("RGB").resize((SW, 720)), (0, 250))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, SW, 250), fill=YEL)
+    d.text((90, 125), "DEAL CART DAILY", font=pop(40, "Bold"), fill=INK, anchor="lm")
+    lw = d.textlength(label, font=pop(40, "Bold"))
+    d.rounded_rectangle((90, 1030, 90 + lw + 60, 1106), radius=38, fill=acc)
+    d.text((120, 1068), label, font=pop(40, "Bold"), fill="white", anchor="lm")
+    y = 1150
+    f, lines = fit_title(d, p["title"], 900, [88, 76, 64], 3)
+    for ln in lines:
+        d.text((90, y), ln, font=f, fill="#2B2326")
+        y += f.size + 14
+    y += 16
+    bf = pop(40, "Regular")
+    for ln in wrap(d, p.get("blurb", ""), bf, 900)[:3]:
+        d.text((90, y), ln, font=bf, fill="#4A3F43")
+        y += 56
+    d.rounded_rectangle((90, SH - 470, SW - 90, SH - 340), radius=65, fill=INK)
+    d.text((SW // 2, SH - 405), f"Link in bio  ·  item #{n}", font=pop(46, "Bold"), fill=YEL, anchor="mm")
+    d.text((SW // 2, SH - 280), f"From today's post: {post_title}"[:60], font=pop(32, "Medium"), fill="#4A3F43", anchor="mm")
+    d.text((SW // 2, SH - 225), "#ad  As an Amazon Associate I earn from qualifying purchases.", font=pop(26, "Regular"), fill="#6B5E62", anchor="mm")
+    return im
+
+
 def main():
+    if sys.argv[1] == "--story":
+        # python3 tools/make_ig.py --story '<product json>' "<label>" <item number> "<post title>" out.jpg
+        p = json.loads(sys.argv[2])
+        story(p, sys.argv[3], sys.argv[4], sys.argv[5]).save(sys.argv[6], "JPEG", quality=88)
+        print(sys.argv[6])
+        return
     spec = json.load(open(sys.argv[1]))
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
