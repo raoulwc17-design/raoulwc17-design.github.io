@@ -135,13 +135,23 @@ def story(p, label, n, post_title):
     d.rounded_rectangle((90, 1030, 90 + lw + 60, 1106), radius=38, fill=acc)
     d.text((120, 1068), label, font=pop(40, "Bold"), fill="white", anchor="lm")
     y = 1150
-    f, lines = fit_title(d, p["title"], 900, [88, 76, 64], 3)
+    limit = SH - 500  # keep text clear of the "Link in bio" button
+    bf = pop(40, "Regular")
+    blines = wrap(d, p.get("blurb", ""), bf, 900)[:3]
+    for sizes in ([88, 76, 64], [76, 64], [64], [56]):
+        f, lines = fit_title(d, p["title"], 900, sizes, 3)
+        if y + len(lines) * (f.size + 14) + 16 + len(blines) * 56 <= limit:
+            break
     for ln in lines:
         d.text((90, y), ln, font=f, fill="#2B2326")
         y += f.size + 14
     y += 16
-    bf = pop(40, "Regular")
-    for ln in wrap(d, p.get("blurb", ""), bf, 900)[:3]:
+    room = max(0, (limit - y) // 56)
+    if len(blines) > room:
+        blines = blines[:room]
+        if blines:
+            blines[-1] = blines[-1].rstrip(" ,.;") + "…"
+    for ln in blines:
         d.text((90, y), ln, font=bf, fill="#4A3F43")
         y += 56
     d.rounded_rectangle((90, SH - 470, SW - 90, SH - 340), radius=65, fill=INK)
