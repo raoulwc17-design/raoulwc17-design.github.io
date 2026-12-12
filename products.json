@@ -896,7 +896,9 @@
   "category": "Tech",
   "blurb": "Waterproof e-reader with a glare-free screen and adjustable warm light.",
   "url": "https://www.amazon.com/s?k=Kindle+Paperwhite&tag=alldeals0a7-20",
-  "added": "2026-12-07"
+  "added": "2026-12-07",
+  "badge": "Sale",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Apple AirTag",
@@ -1456,7 +1458,9 @@
   "category": "Tech",
   "blurb": "A Kindle with a color e-ink screen, great for comics, cookbooks and highlighting in color.",
   "url": "https://www.amazon.com/s?k=Kindle+Colorsoft&tag=alldeals0a7-20",
-  "added": "2026-12-07"
+  "added": "2026-12-07",
+  "badge": "Sale",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Apple Watch Series 11",
@@ -2007,15 +2011,18 @@
   "category": "Headphones & Audio",
   "blurb": "Sony's latest flagship noise-canceling over-ear headphones for travel and commuting.",
   "url": "https://www.amazon.com/s?k=Sony+WH-1000XM6+Headphones&tag=alldeals0a7-20",
-  "added": "2026-12-08"
+  "added": "2026-12-08",
+  "badge": "Sale",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Apple AirPods Pro 3",
   "category": "Headphones & Audio",
   "blurb": "Apple's newest noise-canceling earbuds for iPhone users who want a seamless setup.",
   "url": "https://www.amazon.com/s?k=Apple+AirPods+Pro+3&tag=alldeals0a7-20",
-  "badge": "Trending",
-  "added": "2026-12-08"
+  "badge": "Sale",
+  "added": "2026-12-08",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Beats Powerbeats Pro 2",
@@ -2614,7 +2621,9 @@
   "category": "Tech",
   "blurb": "Apple's more affordable smartwatch for iPhone users who want fitness tracking and notifications.",
   "url": "https://www.amazon.com/s?k=Apple+Watch+SE+3&tag=alldeals0a7-20",
-  "added": "2026-12-07"
+  "added": "2026-12-07",
+  "badge": "Sale",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Google TV Streamer",
@@ -2914,8 +2923,9 @@
   "category": "Tech",
   "blurb": "The lightest, simplest Kindle e-reader for people who mostly want to read books.",
   "url": "https://www.amazon.com/s?k=Amazon+Kindle+%2816+GB%29&tag=alldeals0a7-20",
-  "badge": "Gift idea",
-  "added": "2026-12-07"
+  "badge": "Sale",
+  "added": "2026-12-07",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Samsung Galaxy Watch8",
@@ -6098,7 +6108,9 @@
   "category": "Tech",
   "blurb": "Amazon's bigger-sounding Echo Dot with Alexa+, for smart-home control and music in any room.",
   "url": "https://www.amazon.com/s?k=Amazon+Echo+Dot+Max&tag=alldeals0a7-20",
-  "added": "2026-12-08"
+  "added": "2026-12-08",
+  "badge": "Sale",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Google Pixel Tablet",
@@ -11564,7 +11576,8 @@
   "blurb": "Amazon's waterproof e-reader with extra storage, auto-adjusting light and wireless charging.",
   "url": "https://www.amazon.com/s?k=Kindle+Paperwhite+Signature+Edition&tag=alldeals0a7-20",
   "badge": "Sale",
-  "added": "2026-12-09"
+  "added": "2026-12-09",
+  "deal_date": "2026-12-12"
  },
  {
   "title": "Amazon Basics Pre-Seasoned Cast Iron Skillet",
