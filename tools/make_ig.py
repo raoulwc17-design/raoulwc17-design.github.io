@@ -7,7 +7,7 @@ spec.json = {"title": "Christmas gifts she'll actually use",
              "products": [<product objects from products.json>, ...]}   # 3-8 items
 Optional per product: "photo" (path to a product photo, shown instead of the
 category illustration) and "price" (e.g. "$24.00", drawn as a price tag with
-"price_note", e.g. "Price on Dec 13; may change").
+"price_note", e.g. "Price on Dec 13; may change"; add "price_was" (e.g. "$44.57") to show a struck-through list price and an ON SALE badge).
 Set env IG_FONTS to a folder holding Lora-Variable.ttf and Poppins-*.ttf.
 Writes out_dir/01.jpg (cover), 02.jpg... (one per product), and a last
 "link in bio" slide. Prints the slide paths.
@@ -102,6 +102,15 @@ def visual(im, p, box, acc):
         px1, py1 = x1 - 70, y1 - 50
         d.rounded_rectangle((px1 - tw - 70, py1 - 96, px1, py1), radius=48, fill=acc)
         d.text((px1 - 35 - tw / 2, py1 - 48), p["price"], font=pf, fill="white", anchor="mm")
+        if p.get("price_was"):
+            wf = pop(36, "Medium")
+            was = p["price_was"]
+            ww = d.textlength(was, font=wf)
+            wx1, wy = px1 - tw - 90, py1 - 48
+            d.text((wx1, wy), was, font=wf, fill="#6B5E62", anchor="rm")
+            d.line((wx1 - ww - 4, wy, wx1 + 4, wy), fill="#6B5E62", width=4)
+            d.rounded_rectangle((x1 - 270, y0 + 55, x1 - 70, y0 + 117), radius=31, fill="#E8432E")
+            d.text((x1 - 170, y0 + 86), "ON SALE", font=pop(32, "Bold"), fill="white", anchor="mm")
         if p.get("price_note"):
             d.text((px1, py1 + 8), p["price_note"], font=pop(24, "Medium"), fill="#6B5E62", anchor="ra")
 
