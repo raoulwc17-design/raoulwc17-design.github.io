@@ -160,7 +160,7 @@ def build_ig_page(products):
     path = os.path.join(ROOT, "ig", "posted.json")
     if not os.path.exists(path):
         return 0
-    posts = [x for x in json.load(open(path)) if x.get("media_id") or x.get("reel_only")]
+    posts = [x for x in json.load(open(path)) if x.get("media_id") or x.get("reel_only") or x.get("fb_post_id") or x.get("pending")]
     posts.sort(key=lambda x: x.get("date", ""), reverse=True)
     byt = {p["title"]: p for p in products}
     out = [head("Shop my Instagram posts | Deal Cart Daily",
