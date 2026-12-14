@@ -5,6 +5,10 @@ Usage: python3 tools/make_ig.py spec.json out_dir
 spec.json = {"title": "Christmas gifts she'll actually use",
              "kicker": "Gift guide",            # small line above the title
              "products": [<product objects from products.json>, ...]}   # 3-8 items
+Optional per product: "photo" (path to a product photo, shown instead of the
+category illustration) and "price" (e.g. "$24.00", drawn as a price tag with
+"price_note", e.g. "Price on Dec 13; may change").
+Set env IG_FONTS to a folder holding Lora-Variable.ttf and Poppins-*.ttf.
 Writes out_dir/01.jpg (cover), 02.jpg... (one per product), and a last
 "link in bio" slide. Prints the slide paths.
 """
@@ -12,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-G = "/usr/share/fonts/truetype/google-fonts/"
+G = os.environ.get("IG_FONTS", "/usr/share/fonts/truetype/google-fonts/").rstrip("/") + "/"
 W, H = 1080, 1350
 YEL, INK, ACC = "#FFD84D", "#141414", "#E8432E"
 PAL = {"Skincare": ("#F6E3DC", "#C9786A"), "Makeup": ("#F3DDE6", "#B5577C"), "Hair": ("#EFE4D3", "#9C7046"),
@@ -73,18 +77,45 @@ def cover(spec, n):
     return im
 
 
+def visual(im, p, box, acc):
+    """Fill box (x0, y0, x1, y1) with the product photo on a white card, or the category illustration."""
+    x0, y0, x1, y1 = box
+    bw, bh = x1 - x0, y1 - y0
+    ph = p.get("photo")
+    if ph and os.path.exists(ph):
+        d = ImageDraw.Draw(im)
+        d.rounded_rectangle((x0 + 40, y0 + 30, x1 - 40, y1 - 20), radius=36, fill="white")
+        src = Image.open(ph).convert("RGB")
+        mw, mh = bw - 160, bh - 110
+        sc = min(mw / src.width, mh / src.height)
+        src = src.resize((max(1, int(src.width * sc)), max(1, int(src.height * sc))), Image.LANCZOS)
+        im.paste(src, (x0 + (bw - src.width) // 2, y0 + 30 + (bh - 50 - src.height) // 2))
+    else:
+        cv_path = os.path.join(ROOT, "covers", slug(p.get("category", "gift-ideas")) + ".jpg")
+        if not os.path.exists(cv_path):
+            cv_path = os.path.join(ROOT, "covers", "gift-ideas.jpg")
+        im.paste(Image.open(cv_path).convert("RGB").resize((bw, bh)), (x0, y0))
+    if p.get("price"):
+        d = ImageDraw.Draw(im)
+        pf = pop(54, "Bold")
+        tw = d.textlength(p["price"], font=pf)
+        px1, py1 = x1 - 70, y1 - 50
+        d.rounded_rectangle((px1 - tw - 70, py1 - 96, px1, py1), radius=48, fill=acc)
+        d.text((px1 - 35 - tw / 2, py1 - 48), p["price"], font=pf, fill="white", anchor="mm")
+        if p.get("price_note"):
+            d.text((px1, py1 + 8), p["price_note"], font=pop(24, "Medium"), fill="#6B5E62", anchor="ra")
+
+
 def product(p, i, n):
     bg, acc = PAL.get(p.get("category"), ("#F6E4E0", ACC))
     im = Image.new("RGB", (W, H), bg)
-    cv_path = os.path.join(ROOT, "covers", slug(p.get("category", "gift-ideas")) + ".jpg")
-    if not os.path.exists(cv_path):
-        cv_path = os.path.join(ROOT, "covers", "gift-ideas.jpg")
-    im.paste(Image.open(cv_path).convert("RGB").resize((W, 620)), (0, 0))
+    visual(im, p, (0, 0, W, 620), acc)
     d = ImageDraw.Draw(im)
     tag = f"{i} / {n}"
     tw = d.textlength(tag, font=pop(34, "Bold"))
-    d.rounded_rectangle((60, 60, 60 + tw + 52, 124), radius=32, fill="white")
-    d.text((86, 92), tag, font=pop(34, "Bold"), fill=acc, anchor="lm")
+    photo = bool(p.get("photo") and os.path.exists(p["photo"]))
+    d.rounded_rectangle((60, 60, 60 + tw + 52, 124), radius=32, fill=acc if photo else "white")
+    d.text((86, 92), tag, font=pop(34, "Bold"), fill="white" if photo else acc, anchor="lm")
     y = 680
     d.text((90, y), p.get("category", "").upper(), font=pop(32, "Bold"), fill=acc)
     y += 66
@@ -134,10 +165,7 @@ def story(p, label, n, post_title):
     SW, SH = 1080, 1920
     bg, acc = PAL.get(p.get("category"), ("#F6E4E0", ACC))
     im = Image.new("RGB", (SW, SH), bg)
-    cv_path = os.path.join(ROOT, "covers", slug(p.get("category", "gift-ideas")) + ".jpg")
-    if not os.path.exists(cv_path):
-        cv_path = os.path.join(ROOT, "covers", "gift-ideas.jpg")
-    im.paste(Image.open(cv_path).convert("RGB").resize((SW, 720)), (0, 250))
+    visual(im, p, (0, 250, SW, 980), acc)
     d = ImageDraw.Draw(im)
     d.rectangle((0, 0, SW, 250), fill=YEL)
     d.text((90, 125), "DEAL CART DAILY", font=pop(40, "Bold"), fill=INK, anchor="lm")
