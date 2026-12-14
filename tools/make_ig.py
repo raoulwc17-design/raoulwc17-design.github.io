@@ -88,13 +88,23 @@ def product(p, i, n):
     y = 680
     d.text((90, y), p.get("category", "").upper(), font=pop(32, "Bold"), fill=acc)
     y += 66
-    f, lines = fit_title(d, p["title"], 900, [80, 70, 60], 3)
+    bf = pop(38, "Regular")
+    blines = wrap(d, p.get("blurb", ""), bf, 900)[:4]
+    limit = H - 190  # keep text clear of the "Link in bio" button
+    for sizes in ([80, 70, 60], [70, 60], [60], [54]):
+        f, lines = fit_title(d, p["title"], 900, sizes, 3)
+        if y + len(lines) * (f.size + 14) + 20 + len(blines) * 54 <= limit:
+            break
     for ln in lines:
         d.text((90, y), ln, font=f, fill="#2B2326")
         y += f.size + 14
     y += 20
-    bf = pop(38, "Regular")
-    for ln in wrap(d, p.get("blurb", ""), bf, 900)[:4]:
+    room = max(0, (limit - y) // 54)
+    if len(blines) > room:
+        blines = blines[:room]
+        if blines:
+            blines[-1] = blines[-1].rstrip(" ,.;") + "…"
+    for ln in blines:
         d.text((90, y), ln, font=bf, fill="#4A3F43")
         y += 54
     d.rounded_rectangle((90, H - 170, 560, H - 80), radius=45, fill=acc)
