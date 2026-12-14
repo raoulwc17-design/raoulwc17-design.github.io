@@ -1025,7 +1025,9 @@
   "url": "https://www.amazon.com/dp/B0G4XRP464?tag=alldeals0a7-20",
   "added": "2026-12-07",
   "asin": "B0G4XRP464",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale",
+  "deal_date": "2026-12-14"
  },
  {
   "title": "Kindle Paperwhite",
@@ -2356,7 +2358,7 @@
   "url": "https://www.amazon.com/dp/B0FQFB8FMG?tag=alldeals0a7-20",
   "badge": "Sale",
   "added": "2026-12-08",
-  "deal_date": "2026-12-12",
+  "deal_date": "2026-12-14",
   "asin": "B0FQFB8FMG",
   "sale_seen": "2026-12-13"
  },
@@ -15992,6 +15994,24 @@
   "category": "Deals",
   "blurb": "A plant-based multi-surface spray cleaner in pleasant scents for everyday tidying.",
   "url": "https://www.amazon.com/s?k=Method+All-Purpose+Cleaner&tag=alldeals0a7-20",
+  "added": "2026-12-14"
+ },
+ {
+  "title": "Apple AirPods 5",
+  "category": "Deals",
+  "blurb": "Apple's latest everyday wireless earbuds, an easy gift for iPhone users who want a simple, comfortable pair. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Apple+AirPods+5&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-14",
+  "added": "2026-12-14"
+ },
+ {
+  "title": "Samsung Galaxy Watch 9",
+  "category": "Deals",
+  "blurb": "Samsung's newest Wear OS smartwatch for Android users who want fitness, sleep and notification tracking on their wrist. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Samsung+Galaxy+Watch+9&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-14",
   "added": "2026-12-14"
  }
 ]
