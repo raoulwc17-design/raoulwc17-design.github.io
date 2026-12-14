@@ -220,7 +220,9 @@
   ],
   "reel_hook": "Skincare gifts she'll be excited to unwrap",
   "photos_prices": true,
-  "fb_post_id": "1410165865523858_122109390489571327"
+  "fb_post_id": "1410165865523858_122109390489571327",
+  "reel_media_id": "18202080667347652",
+  "reel_permalink": "https://www.instagram.com/reel/Dg7InKmSyTA/"
  },
  {
   "date": "2026-12-14",
@@ -233,10 +235,13 @@
    "Anua Heartleaf 77% Soothing Toner",
    "e.l.f. Glow Reviver Lip Oil"
   ],
-  "media_id": null,
-  "permalink": null,
-  "stories": [],
+  "media_id": "18136731439762447",
+  "permalink": "https://www.instagram.com/p/Dg8FBm7ibaH/",
+  "stories": [
+   "18121515530152141",
+   "17938523118419554"
+  ],
   "reel_hook": "5 beauty deals worth grabbing right now",
-  "pending": true
+  "fb_post_id": "1410165865523858_122109708975571327"
  }
 ]
