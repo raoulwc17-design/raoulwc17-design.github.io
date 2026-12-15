@@ -155,7 +155,8 @@ def build_best(products, pins):
         if not img:
             cover = next((g[4] for c, g in GUIDES.items() if c == p.get("category")), "gift-ideas")
             img = f"covers/{cover}.jpg"
-        rows.append(f'<article class="bcard"><div class="bimg"><img src="{esc(img)}" alt="{esc(p["title"])}" loading="lazy" width="600" height="400"><span class="bb">Best seller</span></div>'
+        pic = amz_img(p, img, cls="amz") or f'<img src="{esc(img)}" alt="{esc(p["title"])}" loading="lazy" width="600" height="400">'
+        rows.append(f'<article class="bcard"><div class="bimg">{pic}<span class="bb">Best seller</span></div>'
                     f'<div class="bt"><h3>{esc(p["title"])}</h3><a href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener">See it on Amazon →</a></div></article>')
     path = os.path.join(ROOT, "index.html")
     html_ = open(path).read()
