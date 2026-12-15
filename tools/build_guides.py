@@ -73,6 +73,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
 html{scroll-padding-top:16px}.card:target{outline:3px solid var(--acc)}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:top}
+.card img.amz{object-fit:contain;background:#fff;padding:10px;box-sizing:border-box}
 .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h2{font-size:18px;line-height:1.2}.card p{margin:0;font-size:15px;color:var(--soft);flex:1}
 .badge{align-self:flex-start;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
@@ -132,6 +133,17 @@ BEST_ORDER = ["Laneige Lip Sleeping Mask", "Stanley Quencher Tumbler", "Sol de J
     "Yankee Candle Large Jar"]
 
 
+def amz_img(p, fb, cls="amz", prefix=""):
+    """<img> that loads the real Amazon product photo by ASIN, falling back to the local picture."""
+    a = p.get("asin", "")
+    if not re.fullmatch(r"[A-Z0-9]{10}", a or ""):
+        return None
+    sw = "this.src=this.dataset.fb;this.className='cv'"
+    return (f'<img class="{cls}" src="https://m.media-amazon.com/images/P/{a}.jpg" alt="{esc(p["title"])}" loading="lazy" '
+            f'referrerpolicy="no-referrer" data-fb="{esc(fb)}" width="600" height="400" '
+            f'onload="if(this.naturalWidth&lt;20){{{sw}}}" onerror="this.onerror=null;{sw}">').replace("&lt;", "<")
+
+
 def build_best(products, pins):
     best = [p for p in products if p.get("direct") and str(p.get("url", "")).startswith("https://")]
     rank = {t: i for i, t in enumerate(BEST_ORDER)}
@@ -171,7 +183,7 @@ def build_ig_page(products):
 .post .date{font-size:13px;color:var(--soft)}.items{display:flex;flex-direction:column;gap:8px}
 .items a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 .items a b{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px}
-.items a span{flex:1}.items a i{font-style:normal;color:var(--acc);font-weight:700}</style>''')
+.items a img.th{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:8px}.items a span{flex:1}.items a i{font-style:normal;color:var(--acc);font-weight:700}</style>''')
     out.append(f"""<header class="top"><div class="wrap"><a class="home" href="../">← Deal Cart Daily</a>
 <h1>Shop my Instagram posts</h1><p>Find the post you saw, then tap the number of the item you want.</p>
 <p class="disc">As an Amazon Associate I earn from qualifying purchases.</p></div></header><main class="wrap">""")
@@ -180,7 +192,10 @@ def build_ig_page(products):
         for i, t in enumerate(x.get("products", []), 1):
             p = byt.get(t)
             if p and str(p.get("url", "")).startswith("https://"):
-                rows.append(f'<a href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"><b>{i}</b><span>{esc(t)}</span><i>Shop →</i></a>')
+                thumb = ""
+                if re.fullmatch(r"[A-Z0-9]{10}", p.get("asin", "") or ""):
+                    thumb = f'<img class="th" src="https://m.media-amazon.com/images/P/{p["asin"]}.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<20)this.remove()" onerror="this.remove()">'
+                rows.append(f'<a href="{esc(p["url"])}" target="_blank" rel="nofollow sponsored noopener"><b>{i}</b>{thumb}<span>{esc(t)}</span><i>Shop →</i></a>')
         if not rows:
             continue
         out.append(f'''<section class="post" id="{esc(x["slug"])}"><img src="{esc(x["slug"])}/01.jpg" alt="" loading="lazy">
@@ -224,7 +239,8 @@ def main():
         for p in items:
             src, cls = img_for(p)
             badge = f'<span class="badge">{esc(p["badge"])}</span>' if p.get("badge") else ""
-            out.append(f"""<article class="card" id="{slugify(p['title'])}"><img class="{cls}" src="{esc(src)}" alt="{esc(p['title'])}" loading="lazy" width="600" height="400">
+            pic = amz_img(p, src) or f'<img class="{cls}" src="{esc(src)}" alt="{esc(p['title'])}" loading="lazy" width="600" height="400">'
+            out.append(f"""<article class="card" id="{slugify(p['title'])}">{pic}
 <div class="body">{badge}<h2>{esc(p['title'])}</h2><p>{esc(p.get('blurb'))}</p>
 <a class="buy" href="{esc(p['url'])}" target="_blank" rel="nofollow sponsored noopener">See it on Amazon →</a></div></article>""")
         out.append("</div></main>")

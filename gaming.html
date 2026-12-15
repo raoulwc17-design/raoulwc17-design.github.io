@@ -88,6 +88,7 @@ button,input,select{font:inherit;font-size:16px;color:inherit}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -14px rgba(0,0,0,.35)}
 .pic{aspect-ratio:16/10;display:grid;place-items:center;position:relative}
 .pic img{width:100%;height:100%;object-fit:contain;background:#fff}
+.pic img.amz{padding:10px}
 .pic img.cover{object-fit:cover;background:none}
 .pic svg{width:44%;height:auto}
 .badge{position:absolute;top:12px;left:12px;background:var(--acc);color:var(--accink);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
@@ -189,6 +190,8 @@ function card(p) {
   const cv = coverFor(p.category);
   const pic = p.img && /^data:image\//.test(p.img)
     ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">`
+    : /^[A-Z0-9]{10}$/.test(p.asin || "")
+    ? `<img class="amz" src="https://m.media-amazon.com/images/P/${p.asin}.jpg" alt="${esc(p.title)}" loading="lazy" referrerpolicy="no-referrer" data-fb="${esc(cv)}" onload="if(this.naturalWidth<20&&this.dataset.fb){this.src=this.dataset.fb;this.className='cover'}" onerror="if(this.dataset.fb){this.onerror=null;this.src=this.dataset.fb;this.className='cover'}">`
     : cv ? `<img class="cover" src="${esc(cv)}" alt="" loading="lazy">`
     : `<svg viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[p.category] || ICONS._}</svg>`;
   return `<article class="card">
