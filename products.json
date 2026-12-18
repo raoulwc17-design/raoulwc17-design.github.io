@@ -357,7 +357,9 @@
   "url": "https://link.amazon/B06XZjlj1",
   "added": "2026-12-07",
   "direct": true,
-  "asin": "B00VK5SG46"
+  "asin": "B00VK5SG46",
+  "badge": "Sale",
+  "deal_date": "2026-12-18"
  },
  {
   "title": "Spa Headband & Wristband Set",
@@ -1043,7 +1045,7 @@
   "asin": "B0G4XRP464",
   "sale_seen": "2026-12-13",
   "badge": "Sale",
-  "deal_date": "2026-12-14"
+  "deal_date": "2026-12-18"
  },
  {
   "title": "Kindle Paperwhite",
@@ -1051,7 +1053,6 @@
   "blurb": "Waterproof e-reader with a glare-free screen and adjustable warm light.",
   "url": "https://www.amazon.com/dp/B0CFPJYX7P?tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "badge": "Sale",
   "deal_date": "2026-12-12",
   "asin": "B0CFPJYX7P",
   "sale_seen": "2026-12-13"
@@ -1718,7 +1719,6 @@
   "blurb": "A Kindle with a color e-ink screen, great for comics, cookbooks and highlighting in color.",
   "url": "https://www.amazon.com/dp/B0CGVSKR1G?tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "badge": "Sale",
   "deal_date": "2026-12-12",
   "asin": "B0CGVSKR1G",
   "sale_seen": "2026-12-13"
@@ -1941,7 +1941,9 @@
   "category": "Self-care",
   "blurb": "Cooling gel under-eye patches for a relaxing few minutes during a morning or evening routine.",
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=alldeals0a7-20",
-  "added": "2026-12-07"
+  "added": "2026-12-07",
+  "badge": "Sale",
+  "deal_date": "2026-12-18"
  },
  {
   "title": "The Five Minute Journal",
@@ -2366,7 +2368,6 @@
   "blurb": "Sony's latest flagship noise-canceling over-ear headphones for travel and commuting.",
   "url": "https://www.amazon.com/dp/B0F3PQHWTZ?tag=alldeals0a7-20",
   "added": "2026-12-08",
-  "badge": "Sale",
   "deal_date": "2026-12-12",
   "asin": "B0F3PQHWTZ",
   "sale_seen": "2026-12-13"
@@ -2378,7 +2379,7 @@
   "url": "https://www.amazon.com/dp/B0FQFB8FMG?tag=alldeals0a7-20",
   "badge": "Sale",
   "added": "2026-12-08",
-  "deal_date": "2026-12-14",
+  "deal_date": "2026-12-18",
   "asin": "B0FQFB8FMG",
   "sale_seen": "2026-12-14"
  },
@@ -3076,7 +3077,6 @@
   "blurb": "Apple's more affordable smartwatch for iPhone users who want fitness tracking and notifications.",
   "url": "https://www.amazon.com/dp/B0HJB1CGR3?tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "badge": "Sale",
   "deal_date": "2026-12-12",
   "asin": "B0HJB1CGR3",
   "sale_seen": "2026-12-14"
@@ -3423,7 +3423,6 @@
   "category": "Tech",
   "blurb": "The lightest, simplest Kindle e-reader for people who mostly want to read books.",
   "url": "https://www.amazon.com/dp/B0CNVCQZG1?tag=alldeals0a7-20",
-  "badge": "Sale",
   "added": "2026-12-07",
   "deal_date": "2026-12-12",
   "asin": "B0CNVCQZG1",
@@ -7087,7 +7086,6 @@
   "blurb": "Amazon's bigger-sounding Echo Dot with Alexa+, for smart-home control and music in any room.",
   "url": "https://www.amazon.com/dp/B0D6SX8VLQ?tag=alldeals0a7-20",
   "added": "2026-12-08",
-  "badge": "Sale",
   "deal_date": "2026-12-12",
   "asin": "B0D6SX8VLQ",
   "sale_seen": "2026-12-13"
@@ -13360,7 +13358,6 @@
   "category": "Deals",
   "blurb": "Amazon's waterproof e-reader with extra storage, auto-adjusting light and wireless charging.",
   "url": "https://www.amazon.com/dp/B0C8RR4WN3?tag=alldeals0a7-20",
-  "badge": "Sale",
   "added": "2026-12-09",
   "deal_date": "2026-12-12",
   "asin": "B0C8RR4WN3",
@@ -16021,7 +16018,6 @@
   "category": "Deals",
   "blurb": "Apple's latest everyday wireless earbuds, an easy gift for iPhone users who want a simple, comfortable pair. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+AirPods+5&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-14",
   "added": "2026-12-14"
  },
@@ -16327,7 +16323,7 @@
   "blurb": "A space-saving countertop oven that air fries, bakes, and toasts, then flips up out of the way, great for holiday hosts and small kitchens. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Ninja+Flip+8-in-1+XL+Countertop+Oven&tag=alldeals0a7-20",
   "badge": "Sale",
-  "deal_date": "2026-12-15",
+  "deal_date": "2026-12-18",
   "added": "2026-12-15"
  },
  {
@@ -16662,6 +16658,33 @@
   "category": "Deals",
   "blurb": "A spin mop and bucket set for quicker floor cleaning without wringing by hand.",
   "url": "https://www.amazon.com/s?k=O-Cedar+EasyWring+Spin+Mop&tag=alldeals0a7-20",
+  "added": "2026-12-18"
+ },
+ {
+  "title": "Swarovski Infinity Heart Bracelet",
+  "category": "Deals",
+  "blurb": "A delicate crystal-accented bracelet with an infinity-and-heart charm, a sweet gift for a wife, girlfriend, or best friend. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Swarovski+Infinity+Heart+Bracelet&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-18",
+  "added": "2026-12-18"
+ },
+ {
+  "title": "Melissa & Doug Burrow Bunny Stuffed Animal",
+  "category": "Deals",
+  "blurb": "A soft, cuddly plush bunny that makes an easy stocking stuffer for little ones. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Melissa+%26+Doug+Burrow+Bunny+Stuffed+Animal&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-18",
+  "added": "2026-12-18"
+ },
+ {
+  "title": "Levi's Men's Hooded Military Jacket",
+  "category": "Deals",
+  "blurb": "A rugged hooded utility jacket that works as an easy gift for the guy who lives in casual layers. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Levi%27s+Men%27s+Hooded+Military+Jacket&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-18",
   "added": "2026-12-18"
  }
 ]
