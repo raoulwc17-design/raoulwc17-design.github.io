@@ -359,7 +359,7 @@
   "direct": true,
   "asin": "B00VK5SG46",
   "badge": "Sale",
-  "deal_date": "2026-12-18"
+  "deal_date": "2026-12-19"
  },
  {
   "title": "Spa Headband & Wristband Set",
@@ -1943,7 +1943,7 @@
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=alldeals0a7-20",
   "added": "2026-12-07",
   "badge": "Sale",
-  "deal_date": "2026-12-18"
+  "deal_date": "2026-12-19"
  },
  {
   "title": "The Five Minute Journal",
@@ -3530,7 +3530,9 @@
   "url": "https://www.amazon.com/dp/B0032RMX3U?tag=alldeals0a7-20",
   "added": "2026-12-08",
   "asin": "B0032RMX3U",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale",
+  "deal_date": "2026-12-19"
  },
  {
   "title": "Dyson Supersonic Hair Dryer",
@@ -5882,10 +5884,11 @@
   "category": "Hair",
   "blurb": "Dyson's styling tool that curls, smooths and dries hair, a splurge-worthy gift for hair lovers.",
   "url": "https://www.amazon.com/dp/B0HDVVDGZW?tag=alldeals0a7-20",
-  "badge": "Gift idea",
+  "badge": "Sale",
   "added": "2026-12-08",
   "asin": "B0HDVVDGZW",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "deal_date": "2026-12-19"
  },
  {
   "title": "TRESemmé Keratin Smooth Heat Protection Spray",
@@ -16026,7 +16029,6 @@
   "category": "Deals",
   "blurb": "Samsung's newest Wear OS smartwatch for Android users who want fitness, sleep and notification tracking on their wrist. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Samsung+Galaxy+Watch+9&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-14"
  },
@@ -16331,7 +16333,6 @@
   "category": "Deals",
   "blurb": "Noise-cancelling over-ear headphones with a modular design, a thoughtful gift for commuters and music lovers. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Beats+360+Headphones&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-15"
  },
@@ -16340,7 +16341,6 @@
   "category": "Deals",
   "blurb": "A wireless keyboard with a gentle wave shape and cushioned palm rest, made for anyone who types all day at a desk. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Logitech+Wave+Keys+Wireless+Ergonomic+Keyboard&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-15"
  },
@@ -16349,7 +16349,6 @@
   "category": "Deals",
   "blurb": "Stylish wireless noise-cancelling headphones with a distinctive transparent look, a fun gift for design-minded listeners. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Nothing+Headphone+%28a%29&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-15"
  },
@@ -16358,7 +16357,6 @@
   "category": "Deals",
   "blurb": "A buildable LEGO figure of the beloved reindeer doctor, a sweet stocking gift for One Piece fans. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=LEGO+One+Piece+Tony+Tony+Chopper&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-15"
  },
@@ -16367,7 +16365,6 @@
   "category": "Deals",
   "blurb": "A small plug-in adapter that turns wired CarPlay or Android Auto into wireless, handy for anyone who drives daily. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Twelve+South+AirFly+Drive+Wireless+CarPlay+%26+Android+Auto+Adapter&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-15",
   "added": "2026-12-15"
  },
@@ -16982,6 +16979,42 @@
   "category": "Deals",
   "blurb": "Classic spray lubricant for squeaky hinges, stuck parts and household fixes.",
   "url": "https://www.amazon.com/s?k=WD-40+Multi-Use+Product&tag=alldeals0a7-20",
+  "added": "2026-12-19"
+ },
+ {
+  "title": "Beauty of Joseon Double Cleansing Duo Gift Set",
+  "category": "Deals",
+  "blurb": "A K-beauty cleansing oil and gentle cleanser set, a thoughtful gift for anyone building a double-cleanse routine. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Beauty+of+Joseon+Double+Cleansing+Duo+Gift+Set&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-19",
+  "added": "2026-12-19"
+ },
+ {
+  "title": "Shark SpeedStyle Ionic Hair Dryer",
+  "category": "Deals",
+  "blurb": "A fast-drying ionic hair dryer with styling attachments for anyone who wants smoother blowouts at home. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Shark+SpeedStyle+Ionic+Hair+Dryer&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-19",
+  "added": "2026-12-19"
+ },
+ {
+  "title": "Michael Kors Jet Set Charm Wristlet",
+  "category": "Deals",
+  "blurb": "A slim logo wristlet that holds cards, cash and a phone, an easy giftable accessory for nights out. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Michael+Kors+Jet+Set+Charm+Wristlet&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-19",
+  "added": "2026-12-19"
+ },
+ {
+  "title": "Bedsure GentleSoft Heated Blanket",
+  "category": "Deals",
+  "blurb": "A soft electric throw with adjustable heat settings for anyone who runs cold on winter nights. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Bedsure+GentleSoft+Heated+Blanket&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-19",
   "added": "2026-12-19"
  }
 ]
