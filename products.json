@@ -1163,10 +1163,11 @@
   "category": "Hair",
   "blurb": "A multi-attachment dryer and styler for people who want to dry, curl and smooth with one tool.",
   "url": "https://www.amazon.com/dp/B0H2K1Y53S?tag=alldeals0a7-20",
-  "badge": "Gift idea",
+  "badge": "Sale",
   "added": "2026-12-07",
   "asin": "B0H2K1Y53S",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "deal_date": "2026-12-21"
  },
  {
   "title": "Briogeo Don't Despair Repair Deep Conditioning Mask",
@@ -3534,7 +3535,7 @@
   "asin": "B0032RMX3U",
   "sale_seen": "2026-12-13",
   "badge": "Sale",
-  "deal_date": "2026-12-20"
+  "deal_date": "2026-12-21"
  },
  {
   "title": "Dyson Supersonic Hair Dryer",
@@ -8194,7 +8195,9 @@
   "blurb": "A gentle gel cleanser packed with greens for anyone wanting a fresh, non-stripping daily wash.",
   "url": "https://www.amazon.com/dp/B018A0BO92?tag=alldeals0a7-20",
   "added": "2026-12-08",
-  "asin": "B018A0BO92"
+  "asin": "B018A0BO92",
+  "badge": "Sale",
+  "deal_date": "2026-12-21"
  },
  {
   "title": "Lancôme Lash Idôle Mascara",
@@ -17645,6 +17648,51 @@
   "category": "Deals",
   "blurb": "Satin-finish tape made for wrapping presents, a handy pick for anyone with a pile of gifts to wrap.",
   "url": "https://www.amazon.com/s?k=Scotch+Gift+Wrap+Tape&tag=alldeals0a7-20",
+  "added": "2026-12-21"
+ },
+ {
+  "title": "Shark FlexFusion Ceramic Air Styler",
+  "category": "Deals",
+  "blurb": "A ceramic-plate air styler that dries, straightens and curls, a big-ticket hair gift for anyone who styles at home. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Shark+FlexFusion+Ceramic+Air+Styler&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-21",
+  "added": "2026-12-21"
+ },
+ {
+  "title": "LANEIGE Midnight Minis Lip Treatment Set",
+  "category": "Deals",
+  "blurb": "A set of travel-size overnight lip masks in several flavors, an easy stocking stuffer for lip balm lovers. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=LANEIGE+Midnight+Minis+Lip+Treatment+Set&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-21",
+  "added": "2026-12-21"
+ },
+ {
+  "title": "Kendra Scott Chantal Beaded Bracelet",
+  "category": "Deals",
+  "blurb": "A dainty gold-plated beaded stretch bracelet that stacks easily, a pretty gift for her. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Kendra+Scott+Chantal+Beaded+Bracelet&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-21",
+  "added": "2026-12-21"
+ },
+ {
+  "title": "UGG Nita Fleece Throw Blanket",
+  "category": "Deals",
+  "blurb": "A soft fleece throw from UGG for anyone who loves curling up on the couch on cold nights. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=UGG+Nita+Fleece+Throw+Blanket&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-21",
+  "added": "2026-12-21"
+ },
+ {
+  "title": "Billie Eilish Eau de Parfum",
+  "category": "Deals",
+  "blurb": "A warm, sweet signature fragrance that makes a giftable treat for perfume fans. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Billie+Eilish+Eau+de+Parfum&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-21",
   "added": "2026-12-21"
  }
 ]
