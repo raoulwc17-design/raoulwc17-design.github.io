@@ -1044,7 +1044,6 @@
   "added": "2026-12-07",
   "asin": "B0G4XRP464",
   "sale_seen": "2026-12-13",
-  "badge": "Sale",
   "deal_date": "2026-12-18"
  },
  {
@@ -1946,7 +1945,7 @@
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=alldeals0a7-20",
   "added": "2026-12-07",
   "badge": "Sale",
-  "deal_date": "2026-12-19"
+  "deal_date": "2026-12-22"
  },
  {
   "title": "The Five Minute Journal",
@@ -2380,7 +2379,6 @@
   "category": "Headphones & Audio",
   "blurb": "Apple's newest noise-canceling earbuds for iPhone users who want a seamless setup.",
   "url": "https://www.amazon.com/dp/B0FQFB8FMG?tag=alldeals0a7-20",
-  "badge": "Sale",
   "added": "2026-12-08",
   "deal_date": "2026-12-18",
   "asin": "B0FQFB8FMG",
@@ -14744,9 +14742,10 @@
   "category": "Gift ideas",
   "blurb": "An oversized sherpa-lined hoodie blanket for lounging, a cozy pick for anyone who's always cold.",
   "url": "https://www.amazon.com/dp/B07DKTDBWC?tag=alldeals0a7-20",
-  "badge": "Gift idea",
+  "badge": "Sale",
   "added": "2026-12-11",
-  "asin": "B07DKTDBWC"
+  "asin": "B07DKTDBWC",
+  "deal_date": "2026-12-22"
  },
  {
   "title": "Cuddl Duds Fleecewear with Stretch Pajama Set",
@@ -15789,8 +15788,9 @@
   "category": "Self-care",
   "blurb": "Aromatherapy tablets that release scent in the shower, a simple way to make a routine feel like a spa moment.",
   "url": "https://www.amazon.com/s?k=Body+Restore+Shower+Steamers&tag=alldeals0a7-20",
-  "badge": "Trending",
-  "added": "2026-12-14"
+  "badge": "Sale",
+  "added": "2026-12-14",
+  "deal_date": "2026-12-22"
  },
  {
   "title": "Aveeno Skin Relief Body Wash",
@@ -16667,7 +16667,6 @@
   "category": "Deals",
   "blurb": "A delicate crystal-accented bracelet with an infinity-and-heart charm, a sweet gift for a wife, girlfriend, or best friend. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Swarovski+Infinity+Heart+Bracelet&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-18",
   "added": "2026-12-18"
  },
@@ -16676,7 +16675,6 @@
   "category": "Deals",
   "blurb": "A soft, cuddly plush bunny that makes an easy stocking stuffer for little ones. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Melissa+%26+Doug+Burrow+Bunny+Stuffed+Animal&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-18",
   "added": "2026-12-18"
  },
@@ -16685,7 +16683,6 @@
   "category": "Deals",
   "blurb": "A rugged hooded utility jacket that works as an easy gift for the guy who lives in casual layers. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Levi%27s+Men%27s+Hooded+Military+Jacket&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-18",
   "added": "2026-12-18"
  },
@@ -18058,6 +18055,33 @@
   "blurb": "A leak-resistant five-compartment lunch box sized for young kids, handy for parents packing school lunches and snacks.",
   "url": "https://www.amazon.com/dp/B07DTLNZ5B?tag=alldeals0a7-20",
   "asin": "B07DTLNZ5B",
+  "added": "2026-12-22"
+ },
+ {
+  "title": "Charlotte Tilbury Magic Cream",
+  "category": "Deals",
+  "blurb": "A rich, glow-boosting moisturizer from Charlotte Tilbury that makes a luxe stocking stuffer for the skincare lover in your life. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Charlotte+Tilbury+Magic+Cream&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-22",
+  "added": "2026-12-22"
+ },
+ {
+  "title": "Color Wow Best Vacay Hair Ever Travel Kit",
+  "category": "Deals",
+  "blurb": "A travel-size set of Color Wow hair-care favorites, a thoughtful gift for anyone who wants smooth, frizz-free styling on the go. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Color+Wow+Best+Vacay+Hair+Ever+Travel+Kit&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-22",
+  "added": "2026-12-22"
+ },
+ {
+  "title": "Vantamo Crescent Bag",
+  "category": "Deals",
+  "blurb": "A slouchy crescent-shaped shoulder bag that works as an easy everyday carry and a stylish gift for her. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Vantamo+Crescent+Bag&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-22",
   "added": "2026-12-22"
  }
 ]
