@@ -358,7 +358,6 @@
   "added": "2026-12-07",
   "direct": true,
   "asin": "B00VK5SG46",
-  "badge": "Sale",
   "deal_date": "2026-12-19"
  },
  {
@@ -1034,7 +1033,9 @@
   "url": "https://www.amazon.com/dp/B09B8V1LZ3?tag=alldeals0a7-20",
   "added": "2026-12-07",
   "asin": "B09B8V1LZ3",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale",
+  "deal_date": "2026-12-23"
  },
  {
   "title": "Fire TV Stick 4K",
@@ -2380,9 +2381,10 @@
   "blurb": "Apple's newest noise-canceling earbuds for iPhone users who want a seamless setup.",
   "url": "https://www.amazon.com/dp/B0FQFB8FMG?tag=alldeals0a7-20",
   "added": "2026-12-08",
-  "deal_date": "2026-12-18",
+  "deal_date": "2026-12-23",
   "asin": "B0FQFB8FMG",
-  "sale_seen": "2026-12-14"
+  "sale_seen": "2026-12-14",
+  "badge": "Sale"
  },
  {
   "title": "Beats Powerbeats Pro 2",
@@ -5885,7 +5887,6 @@
   "category": "Hair",
   "blurb": "Dyson's styling tool that curls, smooths and dries hair, a splurge-worthy gift for hair lovers.",
   "url": "https://www.amazon.com/dp/B0HDVVDGZW?tag=alldeals0a7-20",
-  "badge": "Sale",
   "added": "2026-12-08",
   "asin": "B0HDVVDGZW",
   "sale_seen": "2026-12-13",
@@ -16026,8 +16027,9 @@
   "category": "Deals",
   "blurb": "Apple's latest everyday wireless earbuds, an easy gift for iPhone users who want a simple, comfortable pair. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+AirPods+5&tag=alldeals0a7-20",
-  "deal_date": "2026-12-14",
-  "added": "2026-12-14"
+  "deal_date": "2026-12-23",
+  "added": "2026-12-14",
+  "badge": "Sale"
  },
  {
   "title": "Samsung Galaxy Watch 9",
@@ -16338,8 +16340,9 @@
   "category": "Deals",
   "blurb": "Noise-cancelling over-ear headphones with a modular design, a thoughtful gift for commuters and music lovers. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Beats+360+Headphones&tag=alldeals0a7-20",
-  "deal_date": "2026-12-15",
-  "added": "2026-12-15"
+  "deal_date": "2026-12-23",
+  "added": "2026-12-15",
+  "badge": "Sale"
  },
  {
   "title": "Logitech Wave Keys Wireless Ergonomic Keyboard",
@@ -16988,7 +16991,6 @@
   "category": "Deals",
   "blurb": "A K-beauty cleansing oil and gentle cleanser set, a thoughtful gift for anyone building a double-cleanse routine. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Beauty+of+Joseon+Double+Cleansing+Duo+Gift+Set&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-19",
   "added": "2026-12-19"
  },
@@ -16997,7 +16999,6 @@
   "category": "Deals",
   "blurb": "A fast-drying ionic hair dryer with styling attachments for anyone who wants smoother blowouts at home. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Shark+SpeedStyle+Ionic+Hair+Dryer&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-19",
   "added": "2026-12-19"
  },
@@ -17006,7 +17007,6 @@
   "category": "Deals",
   "blurb": "A slim logo wristlet that holds cards, cash and a phone, an easy giftable accessory for nights out. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Michael+Kors+Jet+Set+Charm+Wristlet&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-19",
   "added": "2026-12-19"
  },
@@ -17015,7 +17015,6 @@
   "category": "Deals",
   "blurb": "A soft electric throw with adjustable heat settings for anyone who runs cold on winter nights. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Bedsure+GentleSoft+Heated+Blanket&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-19",
   "added": "2026-12-19"
  },
@@ -18380,6 +18379,42 @@
   "blurb": "A soft, screen-free speaker cube kids control by placing character figures on top to play stories and songs.",
   "url": "https://www.amazon.com/s?k=Toniebox+Audio+Player+Starter+Set&tag=alldeals0a7-20",
   "badge": "Gift idea",
+  "added": "2026-12-23"
+ },
+ {
+  "title": "Apple AirPods Max 2",
+  "category": "Deals",
+  "blurb": "Apple's premium over-ear noise-canceling headphones, a splurge-worthy gift for iPhone users who love music. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Apple+AirPods+Max+2&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-23",
+  "added": "2026-12-23"
+ },
+ {
+  "title": "Apple Watch Series 12",
+  "category": "Deals",
+  "blurb": "Apple's latest smartwatch for iPhone users who want workouts, notifications and Apple Pay on the wrist, an easy gift for her. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Apple+Watch+Series+12&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-23",
+  "added": "2026-12-23"
+ },
+ {
+  "title": "Amazon Echo Show 16",
+  "category": "Deals",
+  "blurb": "A large Alexa smart display for family calendars, recipes, video calls and photos, made for a busy kitchen or living room. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Amazon+Echo+Show+16&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-23",
+  "added": "2026-12-23"
+ },
+ {
+  "title": "Amazon Alexa Photo Frame",
+  "category": "Deals",
+  "blurb": "An Alexa-connected digital photo frame that shows family photos, a cozy gift for parents and grandparents. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Amazon+Alexa+Photo+Frame&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-23",
   "added": "2026-12-23"
  }
 ]
