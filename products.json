@@ -1167,7 +1167,7 @@
   "added": "2026-12-07",
   "asin": "B0H2K1Y53S",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-25"
+  "deal_date": "2026-12-26"
  },
  {
   "title": "Briogeo Don't Despair Repair Deep Conditioning Mask",
@@ -1946,7 +1946,6 @@
   "blurb": "Cooling gel under-eye patches for a relaxing few minutes during a morning or evening routine.",
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "badge": "Sale",
   "deal_date": "2026-12-22"
  },
  {
@@ -3592,8 +3591,9 @@
   "category": "Home",
   "blurb": "The classic countertop stand mixer for holiday baking and anyone who loves to cook.",
   "url": "https://www.amazon.com/s?k=KitchenAid+Artisan+Series+5-Quart+Tilt-Head+Stand+Mixer&tag=alldeals0a7-20",
-  "badge": "Gift idea",
-  "added": "2026-12-08"
+  "badge": "Sale",
+  "added": "2026-12-08",
+  "deal_date": "2026-12-26"
  },
  {
   "title": "Chemex Pour-Over Glass Coffeemaker",
@@ -6926,7 +6926,9 @@
   "url": "https://www.amazon.com/dp/B0FX3BFTTD?tag=alldeals0a7-20",
   "added": "2026-12-08",
   "asin": "B0FX3BFTTD",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale",
+  "deal_date": "2026-12-26"
  },
  {
   "title": "Ninja Luxe Café Premier Series Espresso Machine",
@@ -14743,7 +14745,6 @@
   "category": "Gift ideas",
   "blurb": "An oversized sherpa-lined hoodie blanket for lounging, a cozy pick for anyone who's always cold.",
   "url": "https://www.amazon.com/dp/B07DKTDBWC?tag=alldeals0a7-20",
-  "badge": "Sale",
   "added": "2026-12-11",
   "asin": "B07DKTDBWC",
   "deal_date": "2026-12-22"
@@ -15791,7 +15792,7 @@
   "url": "https://www.amazon.com/s?k=Body+Restore+Shower+Steamers&tag=alldeals0a7-20",
   "badge": "Sale",
   "added": "2026-12-14",
-  "deal_date": "2026-12-22"
+  "deal_date": "2026-12-26"
  },
  {
   "title": "Aveeno Skin Relief Body Wash",
@@ -17015,7 +17016,7 @@
   "category": "Deals",
   "blurb": "A soft electric throw with adjustable heat settings for anyone who runs cold on winter nights. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Bedsure+GentleSoft+Heated+Blanket&tag=alldeals0a7-20",
-  "deal_date": "2026-12-25",
+  "deal_date": "2026-12-26",
   "added": "2026-12-19",
   "badge": "Sale"
  },
@@ -18052,7 +18053,6 @@
   "category": "Deals",
   "blurb": "A rich, glow-boosting moisturizer from Charlotte Tilbury that makes a luxe stocking stuffer for the skincare lover in your life. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Charlotte+Tilbury+Magic+Cream&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-22",
   "added": "2026-12-22"
  },
@@ -18061,7 +18061,6 @@
   "category": "Deals",
   "blurb": "A travel-size set of Color Wow hair-care favorites, a thoughtful gift for anyone who wants smooth, frizz-free styling on the go. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Color+Wow+Best+Vacay+Hair+Ever+Travel+Kit&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-22",
   "added": "2026-12-22"
  },
@@ -18070,7 +18069,6 @@
   "category": "Deals",
   "blurb": "A slouchy crescent-shaped shoulder bag that works as an easy everyday carry and a stylish gift for her. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Vantamo+Crescent+Bag&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-22",
   "added": "2026-12-22"
  },
@@ -19379,6 +19377,33 @@
   "blurb": "A six-pack of tough stackable storage bins for garages, closets and post-holiday decluttering.",
   "url": "https://www.amazon.com/dp/B0B33QYKXT?tag=alldeals0a7-20",
   "asin": "B0B33QYKXT",
+  "added": "2026-12-26"
+ },
+ {
+  "title": "Columbia Women's Switchback Jacket",
+  "category": "Deals",
+  "blurb": "A lightweight packable rain jacket with a hood that's easy to toss in a bag for drizzly days and travel. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Columbia+Women%27s+Switchback+Jacket&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-26",
+  "added": "2026-12-26"
+ },
+ {
+  "title": "AmLactin Daily Nourish Body Lotion",
+  "category": "Deals",
+  "blurb": "A rich everyday body lotion for anyone whose skin feels dry and rough in the winter months. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=AmLactin+Daily+Nourish+Body+Lotion&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-26",
+  "added": "2026-12-26"
+ },
+ {
+  "title": "HomeTop Women's Fuzzy Memory Foam Slippers",
+  "category": "Deals",
+  "blurb": "Plush, fuzzy slip-on slippers with a cushy foam footbed for cozy mornings and lazy weekends at home. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=HomeTop+Women%27s+Fuzzy+Memory+Foam+Slippers&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-26",
   "added": "2026-12-26"
  }
 ]
