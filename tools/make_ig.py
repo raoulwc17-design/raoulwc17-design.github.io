@@ -3,6 +3,7 @@
 Usage: python3 tools/make_ig.py spec.json out_dir
    or: python3 tools/make_ig.py --story '<product json>' "<label>" <item number> "<post title>" out.jpg  (1080x1920 Story)
 spec.json = {"title": "Christmas gifts she'll actually use",
+             "hook": "Gifts she'll *actually* use",      # optional cover headline; *word* gets a highlight box
              "kicker": "Gift guide",            # small line above the title
              "products": [<product objects from products.json>, ...]}   # 3-8 items
 Optional per product: "photo" (path to a product photo, shown instead of the
@@ -12,7 +13,7 @@ Set env IG_FONTS to a folder holding Lora-Variable.ttf and Poppins-*.ttf.
 Writes out_dir/01.jpg (cover), 02.jpg... (one per product), and a last
 "link in bio" slide. Prints the slide paths.
 """
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -60,7 +61,7 @@ def fit_title(d, text, maxw, sizes, max_lines):
     return f, lines[:max_lines]
 
 
-def cover(spec, n):
+def plain_cover(spec, n):
     im = Image.new("RGB", (W, H), YEL)
     d = ImageDraw.Draw(im)
     d.text((90, 110), "DEAL CART DAILY", font=pop(34, "Bold"), fill=INK)
@@ -75,6 +76,134 @@ def cover(spec, n):
     d.text((305, H - 155), "Links in bio", font=pop(38, "Bold"), fill=YEL, anchor="mm")
     d.text((W - 90, H - 155), "#ad", font=pop(32, "Medium"), fill=INK, anchor="rm")
     return im
+
+
+# ---- scroll-stopping cover: bold headline + a pile of the real product photos ----
+# (gradient top, gradient bottom, headline, highlight box, highlight text)
+LOOKS = [("#FF5C8A", "#C2185B", "#FFFFFF", "#FFD84D", "#141414"),
+         ("#6A2BD9", "#35107E", "#FFFFFF", "#FF9BC8", "#2A0B63"),
+         ("#FF7A3D", "#D93A1C", "#FFFFFF", "#FFE27A", "#141414"),
+         ("#0F7B62", "#053F33", "#FFFFFF", "#FFC9DC", "#053F33"),
+         ("#FFDD55", "#FFC21F", "#141414", "#E0245E", "#FFFFFF"),
+         ("#2457E6", "#0D2A86", "#FFFFFF", "#FFD84D", "#141414")]
+
+
+def trim_white(im):
+    """Crop the white border around a product photo."""
+    bb = im.convert("L").point(lambda v: 255 if v < 240 else 0).filter(ImageFilter.MedianFilter(5)).getbbox()
+    return im.crop(bb) if bb else im
+
+
+def photo_from_slide(path):
+    """Recover the product photo from a rendered product slide (None if it used an illustration)."""
+    im = Image.open(path).convert("RGB")
+    if im.getpixel((60, 330)) < (250, 250, 250):
+        return None
+    im = im.crop((78, 68, 1002, 562))  # inside the card's rounded corners
+    ImageDraw.Draw(im).rectangle((0, 0, 170, 62), fill="white")  # the "1 / 5" badge
+    return trim_white(im)
+
+
+def photo_card(src, size, angle):
+    """White rounded card with the photo, tilted, on a transparent layer with a soft shadow."""
+    k, pad = 2, 40
+    c = Image.new("RGBA", ((size + 2 * pad) * k,) * 2, (0, 0, 0, 0))
+    ImageDraw.Draw(c).rounded_rectangle((pad * k, pad * k, (pad + size) * k, (pad + size) * k), radius=44 * k, fill="white")
+    room = int(size * 0.86) * k
+    sc = min(room / src.width, room / src.height)
+    s = src.resize((max(1, int(src.width * sc)), max(1, int(src.height * sc))), Image.LANCZOS)
+    c.paste(s, ((c.width - s.width) // 2, (c.height - s.height) // 2))
+    c = c.rotate(angle, Image.BICUBIC, expand=True)
+    c = c.resize((c.width // k, c.height // k), Image.LANCZOS)
+    sh = Image.new("RGBA", c.size, (0, 0, 0, 0))
+    sh.putalpha(c.getchannel("A").point(lambda a: a * 95 // 255).filter(ImageFilter.GaussianBlur(16)))
+    return c, sh
+
+
+def headline(d, text, x, y, maxw, maxh, look):
+    """Heavy headline; a phrase between *asterisks* sits on a highlight box, kept on one line."""
+    units = []
+    for k, part in enumerate(text.split("*")):
+        units += [(part.strip(), True)] if k % 2 and part.strip() else [(w, False) for w in part.split()]
+    for sz in (136, 126, 116, 106, 96, 88, 80, 72, 64):
+        f = pop(sz, "Bold")
+        sp, lines, cur, cw = d.textlength("n", font=f) * 0.5, [], [], 0
+        for u in units:
+            wl = d.textlength(u[0], font=f)
+            if cur and cw + sp + wl > maxw:
+                lines.append(cur)
+                cur, cw = [], 0
+            cw += wl + (sp if cur else 0)
+            cur.append(u)
+        lines.append(cur)
+        lh = int(sz * 1.2)
+        if len(lines) * lh <= maxh and all(d.textlength(u[0], font=f) <= maxw for u in units):
+            break
+    for ln in lines:
+        cx = x
+        for t, on in ln:
+            tw = d.textlength(t, font=f)
+            if on:
+                d.rounded_rectangle((cx - 16, y + 2, cx + tw + 16, y + lh - 4), radius=20, fill=look[3])
+            d.text((cx, y + lh / 2), t, font=f, fill=look[4] if on else look[2], anchor="lm")
+            cx += tw + sp
+        y += lh
+    return y
+
+
+def look_index():
+    """Rotate colors post by post; the carousel and Reel of one post match. COVER_LOOK=0-5 overrides."""
+    if os.environ.get("COVER_LOOK"):
+        return int(os.environ["COVER_LOOK"])
+    try:
+        return len(json.load(open(os.path.join(ROOT, "ig", "posted.json"))))
+    except Exception:
+        return 0
+
+
+def hook_cover(text, photos, size=(W, H), kicker="", n=5, cta="SWIPE"):
+    """Cover for a carousel (4:5) or Reel (9:16). photos = PIL images of the products."""
+    cw, ch = size
+    tall = ch > 1500
+    look = LOOKS[look_index() % len(LOOKS)]
+    g = Image.linear_gradient("L").resize((cw, ch))
+    im = Image.composite(Image.new("RGB", size, look[1]), Image.new("RGB", size, look[0]), g)
+    d = ImageDraw.Draw(im)
+    top = 270 if tall else 70  # Reels: stay inside the 3:4 profile-grid crop
+    d.text((80, top), "DEAL CART DAILY", font=pop(32, "Bold"), fill=look[2])
+    d.text((cw - 80, top), "#ad", font=pop(32, "Medium"), fill=look[2], anchor="ra")
+    y = headline(d, text, 80, top + 76, cw - 160, 500 if tall else 400, look)
+    bottom = 1600 if tall else ch - 150
+    cy = (y + 30 + bottom) // 2
+    hero = min(580, int((bottom - y - 50) / 1.5))  # the whole pile is about 1.5 heroes tall
+    small = int(hero * 0.72)
+    off = int(hero * 0.36)
+    spots = [(185, cy - off, small, 11), (cw - 185, cy - off, small, -10),
+             (200, cy + off, small, -8), (cw - 200, cy + off, small, 9)]
+    items = [(p, *s) for p, s in zip(photos[1:5], spots)] + [(photos[0], cw // 2, cy, hero, -3)]
+    for src, x, yy, sz, ang in items:
+        c, sh = photo_card(src.convert("RGB"), sz, ang)
+        px, py = int(x - c.width / 2), int(yy - c.height / 2)
+        im.paste(sh, (px, py + 14), sh)
+        im.paste(c, (px, py), c)
+    d = ImageDraw.Draw(im)
+    label = f"{cta}  ·  {n} FINDS" if cta else f"{n} FINDS"
+    f = pop(40, "Bold")
+    tw = d.textlength(label, font=f)
+    by = bottom + (20 if tall else 28)
+    d.rounded_rectangle((cw / 2 - tw / 2 - 44, by, cw / 2 + tw / 2 + 44, by + 84), radius=42, fill=look[3])
+    d.text((cw / 2, by + 43), label, font=f, fill=look[4], anchor="mm")
+    return im
+
+
+def cover(spec, n):
+    """Photo cover when at least 3 products have photos, otherwise the plain text cover.
+    spec["hook"] (optional) is the cover headline; *word* highlights it."""
+    photos = [trim_white(Image.open(p["photo"]).convert("RGB")) for p in spec["products"]
+              if p.get("photo") and os.path.exists(p["photo"])]
+    if len(photos) < 3:
+        return plain_cover(spec, n)
+    return hook_cover(spec.get("hook") or spec["title"], photos, n=n)
 
 
 def visual(im, p, box, acc):

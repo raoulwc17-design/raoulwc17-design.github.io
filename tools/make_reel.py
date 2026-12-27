@@ -4,7 +4,8 @@ Usage: python3 tools/make_reel.py ig/<slug> "<hook text>" [audio.mp3]
 Reads ig/<slug>/01.jpg ... (the carousel slides, not story-*.jpg) and writes
 ig/<slug>/reel.mp4 and ig/<slug>/reel-cover.jpg.
 
-Layout: a hook card for the first seconds (big text, readable with sound off),
+Words between *asterisks* in the hook are highlighted on the cover.
+Layout: a photo cover with the hook for the first seconds (big text, readable with sound off),
 then each slide on a 9:16 canvas with a slow push-in and a quick slide-in
 transition, ending on the "link in bio" slide. Without an audio file a silent
 track is added (add trending audio in the Instagram app for more reach).
@@ -13,7 +14,7 @@ import glob, os, subprocess, sys
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_ig import YEL, INK, lora, pop, wrap  # noqa: E402
+from make_ig import YEL, INK, hook_cover, lora, photo_from_slide, pop, wrap  # noqa: E402
 
 SW, SH, FPS = 1080, 1920, 30
 HOOK_S, SLIDE_S, LAST_S, TRANS_S = 2.2, 2.4, 3.0, 0.3
@@ -62,8 +63,13 @@ def main():
     slides = sorted(p for p in glob.glob(os.path.join(folder, "[0-9][0-9].jpg")))
     imgs = [Image.open(p).convert("RGB") for p in slides]
     total = len(imgs) - 2  # cover and outro are not products
+    photos = [p for p in map(photo_from_slide, slides[1:-1]) if p]
+    if len(photos) >= 3:  # photo cover, built from the product slides
+        card = hook_cover(hook, photos, (SW, SH), n=total, cta="")
+    else:
+        card = hook_card(hook.replace("*", ""))
     # scenes: (render(t in 0..1) -> Image, seconds)
-    scenes = [(lambda t, im=hook_card(hook): im, HOOK_S)]
+    scenes = [(lambda t, im=card: im, HOOK_S)]
     for i, im in enumerate(imgs[1:], 1):  # skip the carousel cover; the hook replaces it
         n = i if i <= total else 0
         secs = LAST_S if n == 0 else SLIDE_S
@@ -95,7 +101,7 @@ def main():
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg failed")
-    hook_card(hook).save(os.path.join(folder, "reel-cover.jpg"), "JPEG", quality=88)
+    card.save(os.path.join(folder, "reel-cover.jpg"), "JPEG", quality=88)
     print(out)
 
 
