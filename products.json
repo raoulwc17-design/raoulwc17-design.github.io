@@ -254,7 +254,9 @@
   "url": "https://link.amazon/B05XsDcmH",
   "added": "2026-12-07",
   "direct": true,
-  "asin": "B0C59BYVTQ"
+  "asin": "B0C59BYVTQ",
+  "badge": "Sale",
+  "deal_date": "2026-12-27"
  },
  {
   "title": "Sherpa Fleece Throw Blanket",
@@ -1034,7 +1036,6 @@
   "added": "2026-12-07",
   "asin": "B09B8V1LZ3",
   "sale_seen": "2026-12-13",
-  "badge": "Sale",
   "deal_date": "2026-12-23"
  },
  {
@@ -1053,9 +1054,10 @@
   "blurb": "Waterproof e-reader with a glare-free screen and adjustable warm light.",
   "url": "https://www.amazon.com/dp/B0CFPJYX7P?tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-12",
+  "deal_date": "2026-12-27",
   "asin": "B0CFPJYX7P",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale"
  },
  {
   "title": "Apple AirTag",
@@ -1946,7 +1948,8 @@
   "blurb": "Cooling gel under-eye patches for a relaxing few minutes during a morning or evening routine.",
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=alldeals0a7-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-22"
+  "deal_date": "2026-12-27",
+  "badge": "Sale"
  },
  {
   "title": "The Five Minute Journal",
@@ -2383,8 +2386,7 @@
   "added": "2026-12-08",
   "deal_date": "2026-12-23",
   "asin": "B0FQFB8FMG",
-  "sale_seen": "2026-12-14",
-  "badge": "Sale"
+  "sale_seen": "2026-12-14"
  },
  {
   "title": "Beats Powerbeats Pro 2",
@@ -3593,7 +3595,7 @@
   "url": "https://www.amazon.com/s?k=KitchenAid+Artisan+Series+5-Quart+Tilt-Head+Stand+Mixer&tag=alldeals0a7-20",
   "badge": "Sale",
   "added": "2026-12-08",
-  "deal_date": "2026-12-26"
+  "deal_date": "2026-12-27"
  },
  {
   "title": "Chemex Pour-Over Glass Coffeemaker",
@@ -4579,10 +4581,11 @@
   "category": "Nails",
   "blurb": "Classic OPI nail polish in a huge range of shades, a dependable stocking stuffer.",
   "url": "https://www.amazon.com/dp/B000NG889Q?tag=alldeals0a7-20",
-  "badge": "Gift idea",
+  "badge": "Sale",
   "added": "2026-12-07",
   "asin": "B000NG889Q",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "deal_date": "2026-12-27"
  },
  {
   "title": "Champion Women's Powerblend Fleece Joggers",
@@ -5890,7 +5893,7 @@
   "added": "2026-12-08",
   "asin": "B0HDVVDGZW",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-25",
+  "deal_date": "2026-12-27",
   "badge": "Sale"
  },
  {
@@ -16029,8 +16032,7 @@
   "blurb": "Apple's latest everyday wireless earbuds, an easy gift for iPhone users who want a simple, comfortable pair. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+AirPods+5&tag=alldeals0a7-20",
   "deal_date": "2026-12-23",
-  "added": "2026-12-14",
-  "badge": "Sale"
+  "added": "2026-12-14"
  },
  {
   "title": "Samsung Galaxy Watch 9",
@@ -16069,7 +16071,9 @@
   "category": "Self-care",
   "blurb": "A hands-free LED light face mask that sits over your face for short at-home sessions, for anyone building a relaxing skincare routine.",
   "url": "https://www.amazon.com/s?k=Therabody+TheraFace+Mask&tag=alldeals0a7-20",
-  "added": "2026-12-15"
+  "added": "2026-12-15",
+  "badge": "Sale",
+  "deal_date": "2026-12-27"
  },
  {
   "title": "Mount Lai Gua Sha Facial Lifting Tool",
@@ -16341,8 +16345,7 @@
   "blurb": "Noise-cancelling over-ear headphones with a modular design, a thoughtful gift for commuters and music lovers. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Beats+360+Headphones&tag=alldeals0a7-20",
   "deal_date": "2026-12-23",
-  "added": "2026-12-15",
-  "badge": "Sale"
+  "added": "2026-12-15"
  },
  {
   "title": "Logitech Wave Keys Wireless Ergonomic Keyboard",
@@ -18375,7 +18378,6 @@
   "category": "Deals",
   "blurb": "Apple's premium over-ear noise-canceling headphones, a splurge-worthy gift for iPhone users who love music. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+AirPods+Max+2&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-23",
   "added": "2026-12-23"
  },
@@ -18384,7 +18386,6 @@
   "category": "Deals",
   "blurb": "Apple's latest smartwatch for iPhone users who want workouts, notifications and Apple Pay on the wrist, an easy gift for her. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+Watch+Series+12&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-23",
   "added": "2026-12-23"
  },
@@ -18393,7 +18394,6 @@
   "category": "Deals",
   "blurb": "A large Alexa smart display for family calendars, recipes, video calls and photos, made for a busy kitchen or living room. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Echo+Show+16&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-23",
   "added": "2026-12-23"
  },
@@ -18402,7 +18402,6 @@
   "category": "Deals",
   "blurb": "An Alexa-connected digital photo frame that shows family photos, a cozy gift for parents and grandparents. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Alexa+Photo+Frame&tag=alldeals0a7-20",
-  "badge": "Sale",
   "deal_date": "2026-12-23",
   "added": "2026-12-23"
  },
@@ -19729,6 +19728,15 @@
   "blurb": "UL-rated home fire extinguisher for ordinary, liquid and electrical fires, a basic safety item every home, garage or apartment should have.",
   "url": "https://www.amazon.com/dp/B01LTICQYE?tag=alldeals0a7-20",
   "asin": "B01LTICQYE",
+  "added": "2026-12-27"
+ },
+ {
+  "title": "Ninja Air Fryer Pro XL",
+  "category": "Deals",
+  "blurb": "A roomy, easy-to-clean air fryer for anyone who wants crispy weeknight dinners and snacks with less fuss. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Ninja+Air+Fryer+Pro+XL&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-27",
   "added": "2026-12-27"
  }
 ]
