@@ -1036,7 +1036,8 @@
   "added": "2026-12-07",
   "asin": "B09B8V1LZ3",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-23"
+  "deal_date": "2026-12-28",
+  "badge": "Sale"
  },
  {
   "title": "Fire TV Stick 4K",
@@ -7097,9 +7098,10 @@
   "blurb": "Amazon's bigger-sounding Echo Dot with Alexa+, for smart-home control and music in any room.",
   "url": "https://www.amazon.com/dp/B0D6SX8VLQ?tag=alldeals0a7-20",
   "added": "2026-12-08",
-  "deal_date": "2026-12-12",
+  "deal_date": "2026-12-28",
   "asin": "B0D6SX8VLQ",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale"
  },
  {
   "title": "Google Pixel Tablet",
@@ -18386,24 +18388,27 @@
   "category": "Deals",
   "blurb": "Apple's latest smartwatch for iPhone users who want workouts, notifications and Apple Pay on the wrist, an easy gift for her. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+Watch+Series+12&tag=alldeals0a7-20",
-  "deal_date": "2026-12-23",
-  "added": "2026-12-23"
+  "deal_date": "2026-12-28",
+  "added": "2026-12-23",
+  "badge": "Sale"
  },
  {
   "title": "Amazon Echo Show 16",
   "category": "Deals",
   "blurb": "A large Alexa smart display for family calendars, recipes, video calls and photos, made for a busy kitchen or living room. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Echo+Show+16&tag=alldeals0a7-20",
-  "deal_date": "2026-12-23",
-  "added": "2026-12-23"
+  "deal_date": "2026-12-28",
+  "added": "2026-12-23",
+  "badge": "Sale"
  },
  {
   "title": "Amazon Alexa Photo Frame",
   "category": "Deals",
   "blurb": "An Alexa-connected digital photo frame that shows family photos, a cozy gift for parents and grandparents. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Alexa+Photo+Frame&tag=alldeals0a7-20",
-  "deal_date": "2026-12-23",
-  "added": "2026-12-23"
+  "deal_date": "2026-12-28",
+  "added": "2026-12-23",
+  "badge": "Sale"
  },
  {
   "title": "Heimish All Clean Balm",
@@ -19097,7 +19102,9 @@
   "blurb": "A mist-on serum you can spritz over bare skin or makeup for a dewy refresh, a favorite with K-beauty fans.",
   "url": "https://www.amazon.com/dp/B0BFQ9RD5B?tag=alldeals0a7-20",
   "asin": "B0BFQ9RD5B",
-  "added": "2026-12-26"
+  "added": "2026-12-26",
+  "badge": "Sale",
+  "deal_date": "2026-12-28"
  },
  {
   "title": "Goodal Green Tangerine Vita C Dark Spot Serum",
@@ -20057,6 +20064,24 @@
   "blurb": "A plug-in dual-band Wi-Fi range extender for anyone with dead zones in a bedroom, office or backyard.",
   "url": "https://www.amazon.com/dp/B08RHD97QY?tag=alldeals0a7-20",
   "asin": "B08RHD97QY",
+  "added": "2026-12-28"
+ },
+ {
+  "title": "Ninja Air Fryer XL 5.5 Qt",
+  "category": "Deals",
+  "blurb": "Ninja's roomy 5-in-1 air fryer for crispy weeknight dinners and snacks, a practical gift for anyone who loves easy home cooking. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Ninja+Air+Fryer+XL+5.5+Qt&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-28",
+  "added": "2026-12-28"
+ },
+ {
+  "title": "Wyze Scale X Smart Scale",
+  "category": "Deals",
+  "blurb": "A sleek app-connected bathroom scale that syncs your weigh-ins to your phone, nice for anyone setting new-year routines. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Wyze+Scale+X+Smart+Scale&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-28",
   "added": "2026-12-28"
  }
 ]
