@@ -1222,7 +1222,6 @@
   "category": "Home",
   "blurb": "A smart mug that keeps coffee or tea at your chosen temperature, great for slow sippers.",
   "url": "https://www.amazon.com/dp/B0HM9MSSL1?tag=raoulwc17-20",
-  "badge": "Sale",
   "added": "2026-12-07",
   "asin": "B0HM9MSSL1",
   "sale_seen": "2026-12-13",
@@ -1724,9 +1723,10 @@
   "blurb": "A Kindle with a color e-ink screen, great for comics, cookbooks and highlighting in color.",
   "url": "https://www.amazon.com/dp/B0CGVSKR1G?tag=raoulwc17-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-12",
+  "deal_date": "2026-12-29",
   "asin": "B0CGVSKR1G",
-  "sale_seen": "2026-12-13"
+  "sale_seen": "2026-12-13",
+  "badge": "Sale"
  },
  {
   "title": "Apple Watch Series 11",
@@ -1887,8 +1887,7 @@
   "blurb": "A soft, classic fleece jacket for layering on chilly walks, commutes and weekends.",
   "url": "https://www.amazon.com/s?k=Columbia+Women%27s+Benton+Springs+Full+Zip+Fleece+Jacket&tag=raoulwc17-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-25",
-  "badge": "Sale"
+  "deal_date": "2026-12-25"
  },
  {
   "title": "PAVOI 14K Gold Plated Cubic Zirconia Stud Earrings",
@@ -2385,9 +2384,10 @@
   "blurb": "Apple's newest noise-canceling earbuds for iPhone users who want a seamless setup.",
   "url": "https://www.amazon.com/dp/B0FQFB8FMG?tag=raoulwc17-20",
   "added": "2026-12-08",
-  "deal_date": "2026-12-23",
+  "deal_date": "2026-12-29",
   "asin": "B0FQFB8FMG",
-  "sale_seen": "2026-12-14"
+  "sale_seen": "2026-12-14",
+  "badge": "Sale"
  },
  {
   "title": "Beats Powerbeats Pro 2",
@@ -4917,8 +4917,9 @@
   "category": "Fashion",
   "blurb": "A cozy platform slipper with a sheepskin lining, a popular winter pick.",
   "url": "https://www.amazon.com/s?k=UGG+Women%27s+Disquette+Slipper&tag=raoulwc17-20",
-  "badge": "Gift idea",
-  "added": "2026-12-08"
+  "badge": "Sale",
+  "added": "2026-12-08",
+  "deal_date": "2026-12-29"
  },
  {
   "title": "Levi's Women's Wedgie Straight Jeans",
@@ -13884,7 +13885,9 @@
   "category": "Home",
   "blurb": "A stainless and nonstick hybrid pan for home cooks who want easy cleanup with a good sear.",
   "url": "https://www.amazon.com/s?k=HexClad+Hybrid+Nonstick+Fry+Pan&tag=raoulwc17-20",
-  "added": "2026-12-10"
+  "added": "2026-12-10",
+  "badge": "Sale",
+  "deal_date": "2026-12-29"
  },
  {
   "title": "NutriBullet Pro 900 Blender",
@@ -16676,8 +16679,7 @@
   "blurb": "A delicate crystal-accented bracelet with an infinity-and-heart charm, a sweet gift for a wife, girlfriend, or best friend. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Swarovski+Infinity+Heart+Bracelet&tag=raoulwc17-20",
   "deal_date": "2026-12-25",
-  "added": "2026-12-18",
-  "badge": "Sale"
+  "added": "2026-12-18"
  },
  {
   "title": "Melissa & Doug Burrow Bunny Stuffed Animal",
@@ -19051,7 +19053,6 @@
   "category": "Deals",
   "blurb": "A smooth mulberry silk pillowcase that makes a pampering gift for anyone who loves a luxe bedtime routine. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Blissy+Silk+Pillowcase&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-25",
   "added": "2026-12-25"
  },
@@ -19060,7 +19061,6 @@
   "category": "Deals",
   "blurb": "A baked makeup palette of the brand's favorite shades, a fun gift for makeup lovers who like an all-in-one kit. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Laura+Geller+Best+of+the+Best+Baked+Palette&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-25",
   "added": "2026-12-25"
  },
@@ -20401,6 +20401,24 @@
   "blurb": "A pocketable point-and-shoot with 5x zoom for casual photographers who want more than a phone.",
   "url": "https://www.amazon.com/dp/B09ZRN1N3Z?tag=alldeals0a7-20",
   "asin": "B09ZRN1N3Z",
+  "added": "2026-12-29"
+ },
+ {
+  "title": "Waterpik Cordless Pulse Rechargeable Portable Water Flosser",
+  "category": "Deals",
+  "blurb": "A compact, rechargeable water flosser that's easy to pack for travel, made for anyone who wants a fuss-free addition to their oral care routine. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Waterpik+Cordless+Pulse+Rechargeable+Portable+Water+Flosser&tag=raoulwc17-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-29",
+  "added": "2026-12-29"
+ },
+ {
+  "title": "Fitbit Sense 2",
+  "category": "Deals",
+  "blurb": "A sleek smartwatch that tracks activity, sleep and stress, a thoughtful pick for anyone starting the new year with wellness goals. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Fitbit+Sense+2&tag=raoulwc17-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-29",
   "added": "2026-12-29"
  }
 ]
