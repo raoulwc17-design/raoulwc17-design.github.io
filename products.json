@@ -1166,7 +1166,6 @@
   "category": "Hair",
   "blurb": "A multi-attachment dryer and styler for people who want to dry, curl and smooth with one tool.",
   "url": "https://www.amazon.com/dp/B0H2K1Y53S?tag=raoulwc17-20",
-  "badge": "Sale",
   "added": "2026-12-07",
   "asin": "B0H2K1Y53S",
   "sale_seen": "2026-12-13",
@@ -1225,7 +1224,8 @@
   "added": "2026-12-07",
   "asin": "B0HM9MSSL1",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-25"
+  "deal_date": "2026-12-30",
+  "badge": "Sale"
  },
  {
   "title": "TriggerPoint GRID Foam Roller",
@@ -1887,7 +1887,8 @@
   "blurb": "A soft, classic fleece jacket for layering on chilly walks, commutes and weekends.",
   "url": "https://www.amazon.com/s?k=Columbia+Women%27s+Benton+Springs+Full+Zip+Fleece+Jacket&tag=raoulwc17-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-25"
+  "deal_date": "2026-12-30",
+  "badge": "Sale"
  },
  {
   "title": "PAVOI 14K Gold Plated Cubic Zirconia Stud Earrings",
@@ -6932,7 +6933,6 @@
   "added": "2026-12-08",
   "asin": "B0FX3BFTTD",
   "sale_seen": "2026-12-13",
-  "badge": "Sale",
   "deal_date": "2026-12-26"
  },
  {
@@ -15798,7 +15798,6 @@
   "category": "Self-care",
   "blurb": "Aromatherapy tablets that release scent in the shower, a simple way to make a routine feel like a spa moment.",
   "url": "https://www.amazon.com/s?k=Body+Restore+Shower+Steamers&tag=raoulwc17-20",
-  "badge": "Sale",
   "added": "2026-12-14",
   "deal_date": "2026-12-26"
  },
@@ -15814,7 +15813,9 @@
   "category": "Skincare",
   "blurb": "A budget-friendly vitamin C face serum for anyone adding a brightening step to their morning routine.",
   "url": "https://www.amazon.com/s?k=TruSkin+Vitamin+C+Serum&tag=raoulwc17-20",
-  "added": "2026-12-14"
+  "added": "2026-12-14",
+  "badge": "Sale",
+  "deal_date": "2026-12-30"
  },
  {
   "title": "Maybelline TattooStudio Brow Lift Stick",
@@ -16678,8 +16679,9 @@
   "category": "Deals",
   "blurb": "A delicate crystal-accented bracelet with an infinity-and-heart charm, a sweet gift for a wife, girlfriend, or best friend. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Swarovski+Infinity+Heart+Bracelet&tag=raoulwc17-20",
-  "deal_date": "2026-12-25",
-  "added": "2026-12-18"
+  "deal_date": "2026-12-30",
+  "added": "2026-12-18",
+  "badge": "Sale"
  },
  {
   "title": "Melissa & Doug Burrow Bunny Stuffed Animal",
@@ -17023,7 +17025,7 @@
   "category": "Deals",
   "blurb": "A soft electric throw with adjustable heat settings for anyone who runs cold on winter nights. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Bedsure+GentleSoft+Heated+Blanket&tag=raoulwc17-20",
-  "deal_date": "2026-12-26",
+  "deal_date": "2026-12-30",
   "added": "2026-12-19",
   "badge": "Sale"
  },
@@ -19061,8 +19063,9 @@
   "category": "Deals",
   "blurb": "A baked makeup palette of the brand's favorite shades, a fun gift for makeup lovers who like an all-in-one kit. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Laura+Geller+Best+of+the+Best+Baked+Palette&tag=raoulwc17-20",
-  "deal_date": "2026-12-25",
-  "added": "2026-12-25"
+  "deal_date": "2026-12-30",
+  "added": "2026-12-25",
+  "badge": "Sale"
  },
  {
   "title": "SKINFOOD Carrot Carotene Calming Water Pad",
@@ -19390,7 +19393,6 @@
   "category": "Deals",
   "blurb": "A lightweight packable rain jacket with a hood that's easy to toss in a bag for drizzly days and travel. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Columbia+Women%27s+Switchback+Jacket&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-26",
   "added": "2026-12-26"
  },
@@ -19399,7 +19401,6 @@
   "category": "Deals",
   "blurb": "A rich everyday body lotion for anyone whose skin feels dry and rough in the winter months. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=AmLactin+Daily+Nourish+Body+Lotion&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-26",
   "added": "2026-12-26"
  },
@@ -19408,7 +19409,6 @@
   "category": "Deals",
   "blurb": "Plush, fuzzy slip-on slippers with a cushy foam footbed for cozy mornings and lazy weekends at home. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=HomeTop+Women%27s+Fuzzy+Memory+Foam+Slippers&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-26",
   "added": "2026-12-26"
  },
@@ -20747,6 +20747,15 @@
   "blurb": "A single cushion-grip driver that holds multiple Phillips, slotted and square bits plus nut-driver sizes, a handy one-tool fix for the junk drawer or toolbox.",
   "url": "https://www.amazon.com/dp/B0015SBILG?tag=alldeals0a7-20",
   "asin": "B0015SBILG",
+  "added": "2026-12-30"
+ },
+ {
+  "title": "Michael Kors Henly Large Shopper Tote",
+  "category": "Deals",
+  "blurb": "A roomy, polished everyday tote from Michael Kors that suits anyone who carries a laptop, gym gear and the rest of the day in one bag. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Michael+Kors+Henly+Large+Shopper+Tote&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-30",
   "added": "2026-12-30"
  }
 ]
