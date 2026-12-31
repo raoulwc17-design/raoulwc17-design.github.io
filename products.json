@@ -255,7 +255,6 @@
   "added": "2026-12-07",
   "direct": true,
   "asin": "B0C59BYVTQ",
-  "badge": "Sale",
   "deal_date": "2026-12-27"
  },
  {
@@ -1047,7 +1046,8 @@
   "added": "2026-12-07",
   "asin": "B0G4XRP464",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-18"
+  "deal_date": "2026-12-31",
+  "badge": "Sale"
  },
  {
   "title": "Kindle Paperwhite",
@@ -1057,8 +1057,7 @@
   "added": "2026-12-07",
   "deal_date": "2026-12-27",
   "asin": "B0CFPJYX7P",
-  "sale_seen": "2026-12-13",
-  "badge": "Sale"
+  "sale_seen": "2026-12-13"
  },
  {
   "title": "Apple AirTag",
@@ -1949,8 +1948,7 @@
   "blurb": "Cooling gel under-eye patches for a relaxing few minutes during a morning or evening routine.",
   "url": "https://www.amazon.com/s?k=grace+%26+stella+Under+Eye+Masks&tag=raoulwc17-20",
   "added": "2026-12-07",
-  "deal_date": "2026-12-27",
-  "badge": "Sale"
+  "deal_date": "2026-12-27"
  },
  {
   "title": "The Five Minute Journal",
@@ -3595,7 +3593,6 @@
   "category": "Home",
   "blurb": "The classic countertop stand mixer for holiday baking and anyone who loves to cook.",
   "url": "https://www.amazon.com/s?k=KitchenAid+Artisan+Series+5-Quart+Tilt-Head+Stand+Mixer&tag=raoulwc17-20",
-  "badge": "Sale",
   "added": "2026-12-08",
   "deal_date": "2026-12-27"
  },
@@ -4583,7 +4580,6 @@
   "category": "Nails",
   "blurb": "Classic OPI nail polish in a huge range of shades, a dependable stocking stuffer.",
   "url": "https://www.amazon.com/dp/B000NG889Q?tag=raoulwc17-20",
-  "badge": "Sale",
   "added": "2026-12-07",
   "asin": "B000NG889Q",
   "sale_seen": "2026-12-13",
@@ -5896,8 +5892,7 @@
   "added": "2026-12-08",
   "asin": "B0HDVVDGZW",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-27",
-  "badge": "Sale"
+  "deal_date": "2026-12-27"
  },
  {
   "title": "TRESemmé Keratin Smooth Heat Protection Spray",
@@ -16078,7 +16073,6 @@
   "blurb": "A hands-free LED light face mask that sits over your face for short at-home sessions, for anyone building a relaxing skincare routine.",
   "url": "https://www.amazon.com/s?k=Therabody+TheraFace+Mask&tag=raoulwc17-20",
   "added": "2026-12-15",
-  "badge": "Sale",
   "deal_date": "2026-12-27"
  },
  {
@@ -18392,7 +18386,7 @@
   "category": "Deals",
   "blurb": "Apple's latest smartwatch for iPhone users who want workouts, notifications and Apple Pay on the wrist, an easy gift for her. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+Watch+Series+12&tag=raoulwc17-20",
-  "deal_date": "2026-12-28",
+  "deal_date": "2026-12-31",
   "added": "2026-12-23",
   "badge": "Sale"
  },
@@ -18401,7 +18395,7 @@
   "category": "Deals",
   "blurb": "A large Alexa smart display for family calendars, recipes, video calls and photos, made for a busy kitchen or living room. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Echo+Show+16&tag=raoulwc17-20",
-  "deal_date": "2026-12-28",
+  "deal_date": "2026-12-31",
   "added": "2026-12-23",
   "badge": "Sale"
  },
@@ -19742,7 +19736,6 @@
   "category": "Deals",
   "blurb": "A roomy, easy-to-clean air fryer for anyone who wants crispy weeknight dinners and snacks with less fuss. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Ninja+Air+Fryer+Pro+XL&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-27",
   "added": "2026-12-27"
  },
@@ -21082,6 +21075,15 @@
   "blurb": "An electronic stud finder with edge detection, a deep-scan mode and live AC wire warning, for hanging shelves, TVs and art without guesswork.",
   "url": "https://www.amazon.com/dp/B002R5AVVY?tag=alldeals0a7-20",
   "asin": "B002R5AVVY",
+  "added": "2026-12-31"
+ },
+ {
+  "title": "Amazon Echo Time",
+  "category": "Deals",
+  "blurb": "A compact Alexa smart speaker with a touchscreen clock display, made for the nightstand and a nice gift for anyone who wants sleep sounds, alarms, and smart home control in one spot. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Amazon+Echo+Time&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2026-12-31",
   "added": "2026-12-31"
  }
 ]
