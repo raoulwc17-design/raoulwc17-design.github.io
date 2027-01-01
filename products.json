@@ -1035,8 +1035,7 @@
   "added": "2026-12-07",
   "asin": "B09B8V1LZ3",
   "sale_seen": "2026-12-13",
-  "deal_date": "2026-12-28",
-  "badge": "Sale"
+  "deal_date": "2026-12-28"
  },
  {
   "title": "Fire TV Stick 4K",
@@ -7096,8 +7095,7 @@
   "added": "2026-12-08",
   "deal_date": "2026-12-28",
   "asin": "B0D6SX8VLQ",
-  "sale_seen": "2026-12-13",
-  "badge": "Sale"
+  "sale_seen": "2026-12-13"
  },
  {
   "title": "Google Pixel Tablet",
@@ -18386,7 +18384,7 @@
   "category": "Deals",
   "blurb": "Apple's latest smartwatch for iPhone users who want workouts, notifications and Apple Pay on the wrist, an easy gift for her. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Apple+Watch+Series+12&tag=raoulwc17-20",
-  "deal_date": "2026-12-31",
+  "deal_date": "2027-01-01",
   "added": "2026-12-23",
   "badge": "Sale"
  },
@@ -18405,8 +18403,7 @@
   "blurb": "An Alexa-connected digital photo frame that shows family photos, a cozy gift for parents and grandparents. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Amazon+Alexa+Photo+Frame&tag=raoulwc17-20",
   "deal_date": "2026-12-28",
-  "added": "2026-12-23",
-  "badge": "Sale"
+  "added": "2026-12-23"
  },
  {
   "title": "Heimish All Clean Balm",
@@ -19100,7 +19097,6 @@
   "url": "https://www.amazon.com/dp/B0BFQ9RD5B?tag=raoulwc17-20",
   "asin": "B0BFQ9RD5B",
   "added": "2026-12-26",
-  "badge": "Sale",
   "deal_date": "2026-12-28"
  },
  {
@@ -20064,7 +20060,6 @@
   "category": "Deals",
   "blurb": "Ninja's roomy 5-in-1 air fryer for crispy weeknight dinners and snacks, a practical gift for anyone who loves easy home cooking. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Ninja+Air+Fryer+XL+5.5+Qt&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-28",
   "added": "2026-12-28"
  },
@@ -20073,7 +20068,6 @@
   "category": "Deals",
   "blurb": "A sleek app-connected bathroom scale that syncs your weigh-ins to your phone, nice for anyone setting new-year routines. On sale now; check today's price on Amazon.",
   "url": "https://www.amazon.com/s?k=Wyze+Scale+X+Smart+Scale&tag=raoulwc17-20",
-  "badge": "Sale",
   "deal_date": "2026-12-28",
   "added": "2026-12-28"
  },
@@ -21404,6 +21398,33 @@
   "blurb": "Everyday alkaline AAA batteries for remotes, controllers, toys and other household devices.",
   "url": "https://www.amazon.com/dp/B00005T3E4?tag=alldeals0a7-20",
   "asin": "B00005T3E4",
+  "added": "2027-01-01"
+ },
+ {
+  "title": "ASICS Women's Gel-Kayano 30 Running Shoe",
+  "category": "Deals",
+  "blurb": "A supportive, cushioned everyday running shoe for women who log lots of miles or spend long days on their feet. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=ASICS+Women%27s+Gel-Kayano+30+Running+Shoe&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2027-01-01",
+  "added": "2027-01-01"
+ },
+ {
+  "title": "Crocs Classic Clog",
+  "category": "Deals",
+  "blurb": "The lightweight, easy-to-clean original Crocs clog for anyone who wants a comfy slip-on for errands, gardening, or lounging. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Crocs+Classic+Clog&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2027-01-01",
+  "added": "2027-01-01"
+ },
+ {
+  "title": "Nespresso Vertuo Pop+ Deluxe Coffee and Espresso Maker",
+  "category": "Deals",
+  "blurb": "A compact one-touch pod machine that brews coffee and espresso, a cozy upgrade for small kitchens and busy mornings. On sale now; check today's price on Amazon.",
+  "url": "https://www.amazon.com/s?k=Nespresso+Vertuo+Pop++Deluxe+Coffee+and+Espresso+Maker&tag=alldeals0a7-20",
+  "badge": "Sale",
+  "deal_date": "2027-01-01",
   "added": "2027-01-01"
  }
 ]
